@@ -1,0 +1,15 @@
+[project]
+name = "ops-primitives-server"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp<2",
+]
+
+[project.scripts]
+ops-primitives-server = "ops_primitives_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
