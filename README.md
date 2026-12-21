@@ -89,11 +89,13 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | [L11](stage-03-mcp-core-mastery/lesson-11/) | MCP Primitives Deep Dive: Implementing Resources, Dynamic Resource Templates & Reusable Prompts | ✅ Available |
 | [L12](stage-03-mcp-core-mastery/lesson-12/) | Live Protocol Debugging & Testing with the Official MCP Inspector | ✅ Available |
 
-### Stage 4: Advanced & Production MCP Engineering (Lessons 13–16) — 🔜 Rolling out
-- **L13:** Building a TypeScript MCP Server & Comparing STDIO vs. Streamable HTTP Transports
-- **L14:** Building a Custom Multi-Server MCP Client: Dynamic Tool Discovery & Routing Across Servers
-- **L15:** Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents)
-- **L16:** Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker
+### Stage 4: Advanced & Production MCP Engineering — `stage-04-advanced-production-mcp/`
+| Lesson | Title | Status |
+|---|---|---|
+| [L13](stage-04-advanced-production-mcp/lesson-13/) | Building a TypeScript MCP Server & Comparing STDIO vs. Streamable HTTP Transports | ✅ Available |
+| L14 | Building a Custom Multi-Server MCP Client: Dynamic Tool Discovery & Routing Across Servers | 🔜 Rolling out |
+| L15 | Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents) | 🔜 Rolling out |
+| L16 | Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker | 🔜 Rolling out |
 
 ### Stage 5: Context Engineering, Memory & Agentic RAG (Lessons 17–20) — 🔜 Rolling out
 - **L17:** Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction
@@ -171,8 +173,10 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 │   ├── lesson-01/   lesson-02/   lesson-03/   lesson-04/
 ├── stage-02-agents-from-scratch/
 │   ├── lesson-05/   lesson-06/   lesson-07/   lesson-08/
-└── stage-03-mcp-core-mastery/
+├── stage-03-mcp-core-mastery/
     ├── lesson-09/   lesson-10/   lesson-11/   lesson-12/
+└── stage-04-advanced-production-mcp/
+    └── lesson-13/
 ```
 
 Every lesson folder has a `README.md` describing its files and the commands covered, plus the exact lab scripts used in the video.

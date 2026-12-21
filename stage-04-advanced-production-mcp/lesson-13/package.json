@@ -1,0 +1,22 @@
+{
+  "name": "release-gate-mcp-ts",
+  "version": "1.0.0",
+  "description": "TypeScript MCP Server comparing STDIO and Streamable HTTP transports (Emmanuel Corels Academy - Lesson 13)",
+  "type": "module",
+  "scripts": {
+    "stdio": "tsx src/stdio_server.ts",
+    "http": "tsx src/http_server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "express": "^5.1.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

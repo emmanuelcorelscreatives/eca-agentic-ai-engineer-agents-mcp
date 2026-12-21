@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "release-gate-stdio": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "src/stdio_server.ts"
+      ]
+    },
+    "release-gate-http": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:3013/mcp"
+    }
+  }
+}
