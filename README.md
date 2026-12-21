@@ -63,7 +63,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ## Course Roadmap (15 Stages · 60 Lessons)
 
-**Lessons 1–10 are available now. Lessons 11–60 are rolling out serially** as each lesson is released.
+**Lessons 1–12 are available now. Lessons 13–60 are rolling out serially** as each lesson is released.
 
 ### Stage 1: Foundations & Clean From-Scratch Lab Setup — `stage-01-foundations/`
 | Lesson | Title | Status |
@@ -86,8 +86,8 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 |---|---|---|
 | [L9](stage-03-mcp-core-mastery/lesson-09/) | MCP Architecture Explained: Hosts, Clients, Servers, JSON-RPC 2.0 & Why MCP Replaces Custom Glue | ✅ Available |
 | [L10](stage-03-mcp-core-mastery/lesson-10/) | Building Your First Python MCP Server (`FastMCP`): Exposing Real Tools Live | ✅ Available |
-| L11 | MCP Primitives Deep Dive: Implementing Resources, Dynamic Resource Templates & Reusable Prompts | 🔜 Rolling out |
-| L12 | Live Protocol Debugging & Testing with the Official MCP Inspector | 🔜 Rolling out |
+| [L11](stage-03-mcp-core-mastery/lesson-11/) | MCP Primitives Deep Dive: Implementing Resources, Dynamic Resource Templates & Reusable Prompts | ✅ Available |
+| [L12](stage-03-mcp-core-mastery/lesson-12/) | Live Protocol Debugging & Testing with the Official MCP Inspector | ✅ Available |
 
 ### Stage 4: Advanced & Production MCP Engineering (Lessons 13–16) — 🔜 Rolling out
 - **L13:** Building a TypeScript MCP Server & Comparing STDIO vs. Streamable HTTP Transports
@@ -172,7 +172,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 ├── stage-02-agents-from-scratch/
 │   ├── lesson-05/   lesson-06/   lesson-07/   lesson-08/
 └── stage-03-mcp-core-mastery/
-    ├── lesson-09/   lesson-10/
+    ├── lesson-09/   lesson-10/   lesson-11/   lesson-12/
 ```
 
 Every lesson folder has a `README.md` describing its files and the commands covered, plus the exact lab scripts used in the video.

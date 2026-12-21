@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "incident-triage-server": {
+      "command": "uv",
+      "args": [
+        "run",
+        "python",
+        "incident_triage_server.py"
+      ],
+      "cwd": "/workspace/agentic-ai-course/lesson-12/lab"
+    }
+  }
+}
