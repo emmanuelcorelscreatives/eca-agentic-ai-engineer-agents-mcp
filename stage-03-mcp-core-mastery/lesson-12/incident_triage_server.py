@@ -62,7 +62,7 @@ def escalate_incident(incident_id: str, priority: int, oncall_team: str) -> dict
     return {
         "incident_id": ticket["id"],
         "service": ticket["service"],
-        "severity": ticket["severity"],
+        "severity": ticket["sev_level"],
         "priority": f"P{priority}",
         "oncall_team": oncall_team,
         "sla_minutes": sla_map[priority],
