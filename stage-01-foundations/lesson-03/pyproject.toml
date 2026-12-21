@@ -1,0 +1,11 @@
+[project]
+name = "agentic-backends-lab"
+version = "0.1.0"
+description = "Lesson 3: Local Ollama & Cloud OpenAI-Compatible Model Router"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.0",
+    "openai>=1.60.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.1",
+]

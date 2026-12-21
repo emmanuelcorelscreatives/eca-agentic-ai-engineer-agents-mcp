@@ -1,3 +1,0 @@
-openai-agents>=0.6,<1
-pydantic>=2,<3
-gradio>=5,<7

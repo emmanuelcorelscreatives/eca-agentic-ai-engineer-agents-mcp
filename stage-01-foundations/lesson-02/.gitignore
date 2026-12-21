@@ -1,0 +1,18 @@
+# Secrets & local environment variables (NEVER commit!)
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node.js & TypeScript build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# OS & editor junk
+.DS_Store
+.vscode/

@@ -1,0 +1,15 @@
+services:
+  python-agent:
+    build: .
+    env_file:
+      - .env
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+  mcp-inspector:
+    image: node:22-alpine
+    working_dir: /mcp
+    command: ["node", "-v"]
+    profiles: ["tools"]

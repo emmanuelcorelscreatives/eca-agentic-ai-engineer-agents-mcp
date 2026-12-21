@@ -1,8 +1,0 @@
-{
-  "name": "academy-mcp-inspector-lab",
-  "version": "1.0.0",
-  "private": true,
-  "dependencies": {
-    "@modelcontextprotocol/inspector": "2.15.0"
-  }
-}

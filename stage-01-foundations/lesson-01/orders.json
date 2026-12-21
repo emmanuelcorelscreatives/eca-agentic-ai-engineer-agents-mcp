@@ -1,0 +1,51 @@
+{
+  "orders": {
+    "ORD-1041": {
+      "order_id": "ORD-1041",
+      "customer": "David Okafor",
+      "item": "USB-C Docking Station",
+      "total_usd": 89,
+      "status": "delivered",
+      "delay_days": 0,
+      "carrier": "FastShip Express",
+      "tracking": "FS-88390"
+    },
+    "ORD-1042": {
+      "order_id": "ORD-1042",
+      "customer": "Sarah Chen",
+      "item": "Mechanical Keycap Set",
+      "total_usd": 39,
+      "status": "in_transit",
+      "delay_days": 0,
+      "carrier": "FastShip Express",
+      "tracking": "FS-88401"
+    },
+    "ORD-1043": {
+      "order_id": "ORD-1043",
+      "customer": "Maya Lin",
+      "item": "Ergonomic Split Keyboard",
+      "total_usd": 149,
+      "status": "delayed_in_transit",
+      "delay_days": 4,
+      "carrier": "FastShip Express",
+      "tracking": "FS-88412"
+    },
+    "ORD-1044": {
+      "order_id": "ORD-1044",
+      "customer": "Carlos Mendez",
+      "item": "4K Studio Webcam",
+      "total_usd": 129,
+      "status": "processing",
+      "delay_days": 1,
+      "carrier": "AeroParcel",
+      "tracking": "AP-55109"
+    }
+  },
+  "reship_policy": {
+    "min_delay_days": 3,
+    "min_order_usd": 50,
+    "expedited_tier": "Free 1-Day Expedited Reship",
+    "standard_tier": "Standard 3-Day Replacement",
+    "note": "Orders delayed 3+ days with total >= $50 qualify for Free 1-Day Expedited Reship when customer has an urgent deadline."
+  }
+}

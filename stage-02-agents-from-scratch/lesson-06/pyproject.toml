@@ -1,0 +1,9 @@
+[project]
+name = "lesson-06-react-agent"
+version = "0.1.0"
+description = "Lesson 6: Building a Complete ReAct Agent in Pure Python (Emmanuel Corels Academy)"
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=1.50.0",
+    "python-dotenv>=1.0.1",
+]

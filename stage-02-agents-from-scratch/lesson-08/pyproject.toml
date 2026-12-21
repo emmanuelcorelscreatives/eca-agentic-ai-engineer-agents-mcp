@@ -1,0 +1,9 @@
+[project]
+name = "lesson-08-resilient-agent"
+version = "1.0.0"
+description = "Lesson 8: Production Loop Resilience — Retries, Timeouts, Max-Step Budgets, Streaming & Terminal Telemetry"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.68.0",
+    "python-dotenv>=1.0.1",
+]

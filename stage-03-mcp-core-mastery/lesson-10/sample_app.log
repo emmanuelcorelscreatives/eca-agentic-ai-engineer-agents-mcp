@@ -1,0 +1,12 @@
+2026-12-21T08:01:12Z INFO  api-gateway   Server started on port 8080
+2026-12-21T08:04:19Z INFO  auth-service  JWKS key cache refreshed (3 active keys)
+2026-12-21T08:09:44Z WARN  db-pool       Connection pool reached 85% capacity (17/20)
+2026-12-21T08:12:03Z ERROR billing-api   Timeout calling payment_gateway after 5000ms (tx_id=tx_9041)
+2026-12-21T08:15:27Z INFO  worker-01     Processed batch_job_442 in 1.42s
+2026-12-21T08:18:55Z ERROR auth-service  Invalid OAuth token signature from 10.24.8.19
+2026-12-21T08:21:10Z WARN  cache-redis   Evicted 1420 keys under maxmemory policy
+2026-12-21T08:24:31Z ERROR db-pool       Deadlock detected on table order_items (retry 1/3)
+2026-12-21T08:27:05Z INFO  api-gateway   Health check passed (latency=12ms)
+2026-12-21T08:30:48Z WARN  worker-02     Queue depth exceeded threshold (depth=310)
+2026-12-21T08:33:16Z ERROR billing-api   HTTP 502 Bad Gateway from ledger_service (tx_id=tx_9088)
+2026-12-21T08:36:02Z INFO  api-gateway   Metrics snapshot exported to Prometheus

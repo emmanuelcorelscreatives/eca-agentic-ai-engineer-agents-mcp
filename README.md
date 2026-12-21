@@ -1,55 +1,182 @@
 # Agentic AI Engineer: The Complete AI Agents & MCP Course
 
-Emmanuel Corels Academy · 30 stages · 362 lessons · eight portfolio projects
+**By Emmanuel Corels — Emmanuel Corels Academy** · [www.emmanuelcorels.com](https://www.emmanuelcorels.com)
 
-This repository is the course's shared practical workspace. It preserves the supplied curriculum's learning objectives and separates deterministic, executable engineering exercises from optional live model/framework integrations. Synthetic profiles, companies, prospects, web pages and market prices are fictional teaching data. An offline result is never presented as a live model response, web search, market observation or external delivery.
+Official lab resources repository for the rebuilt **15-Stage, 60-Lesson** course. Each lesson folder contains the exact code, lab files, and commands demonstrated in that lesson.
 
-## Start locally
+> **Full course on Udemy:** [Agentic AI Engineer: The Complete AI Agents & MCP Course](https://www.udemy.com/course/agentic-ai-engineer-the-complete-ai-agents-mcp-course/?referralCode=8BB9A34E123EB4F6AE42)
 
-Use Python 3.11 or newer. From the repository root:
+---
 
-```sh
-python3 -m venv .venv
-# Linux/macOS:
-source .venv/bin/activate
-# Windows PowerShell instead: .venv\Scripts\Activate.ps1
-python3 scripts/run_tests.py
-python3 scripts/check_curriculum.py
+## Quick-Start Setup
+
+The labs run on Linux, macOS, or Windows (WSL2 recommended).
+
+### 1. Install `uv` and Python 3.12
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"
+uv --version
+uv python install 3.12
 ```
 
-On Windows, use `python` in place of `python3` after activating the environment. The core suite requires no credentials, paid APIs, email account or market account. Optional SDK tests report skips when their dependencies are absent; a skip is not a verified integration. Each project README gives its own demo, exercise and optional integration commands. Run optional frameworks in separate environments: their dependency and Python requirements can conflict. Never install every framework into one environment merely to run the core tests.
+### 2. Install Node.js LTS (for TypeScript MCP labs)
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+source "$HOME/.nvm/nvm.sh"
+nvm install --lts
+node -v && npm -v
+npm install -g typescript tsx
+```
 
-## Project progression
+### 3. Install Ollama (local models, from Lesson 3)
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+ollama --version
+ollama pull qwen2.5:0.5b
+```
 
-| Project | Stages | Practical directory |
+### 4. Get the resources and run a lesson
+```bash
+git clone https://github.com/emmanuelcorelscreatives/eca-agentic-ai-engineer-agents-mcp.git
+cd eca-agentic-ai-engineer-agents-mcp/stage-01-foundations/lesson-01
+python3 deterministic_workflow.py "ORD-1042"
+```
+
+For lessons that use `uv` projects:
+```bash
+cd stage-02-agents-from-scratch/lesson-06
+uv sync
+uv run python react_agent.py
+```
+
+### API keys (secret hygiene)
+Several labs call a cloud model through an OpenAI-compatible API (xAI). Each lesson that needs a key ships a `.env.example` placeholder or shows how to export it:
+```bash
+cp .env.example .env
+# then edit .env and paste your own key
+export XAI_API_KEY="your-xai-api-key-here"
+```
+Never commit your real `.env` file or paste real keys into source code. Local Ollama labs need no API key.
+
+---
+
+## Course Roadmap (15 Stages · 60 Lessons)
+
+**Lessons 1–10 are available now. Lessons 11–60 are rolling out serially** as each lesson is released.
+
+### Stage 1: Foundations & Clean From-Scratch Lab Setup — `stage-01-foundations/`
+| Lesson | Title | Status |
 |---|---|---|
-| Professional Digital Twin Agent | 1–5 | [01-digital-twin](projects/01-digital-twin) |
-| AI Sales Development Team | 6–8 | [02-sales-team](projects/02-sales-team) |
-| Deep Research Intelligence Team | 9–10 | [03-deep-research](projects/03-deep-research) |
-| Market Intelligence and Stock Screening Crew | 11–13 | [04-market-intelligence](projects/04-market-intelligence) |
-| Sandboxed AI Engineering Team | 14–15 | [05-sandboxed-engineering](projects/05-sandboxed-engineering) |
-| Browser Task Sidekick | 16–20 | [06-browser-sidekick](projects/06-browser-sidekick) |
-| Agent Application Factory | 21–25 | [07-agent-factory](projects/07-agent-factory) |
-| MCP-Powered AI Trading Floor | 26–30 | [08-mcp-trading-floor](projects/08-mcp-trading-floor) |
+| [L1](stage-01-foundations/lesson-01/) | Workflows vs. Autonomous Agents: Real-World Agentic Architectures & Where Agents Actually Win | ✅ Available |
+| [L2](stage-01-foundations/lesson-02/) | Clean From-Scratch Dev Environment: Installing Python (`uv`), Node.js, TypeScript, Git & Docker | ✅ Available |
+| [L3](stage-01-foundations/lesson-03/) | Local & Cloud Model Backends: Installing Ollama from Scratch + Configuring OpenAI-Compatible APIs | ✅ Available |
+| [L4](stage-01-foundations/lesson-04/) | LLM Mechanics for Agents: System Prompts, Context Windows, Tokens, Structured Outputs & JSON Schema | ✅ Available |
 
-[The complete curriculum](curriculum/lessons.json) contains exact stage/lesson titles, objectives and suggested minutes. [Lesson workbooks](curriculum/workbooks) give lesson-specific practical tasks and acceptance criteria. [Framework recipes](frameworks) cover the named external SDKs. [The shared core](coursekit/core.py) implements a bounded tool loop, explicit argument validation, approval boundaries, SQLite sessions and cited-excerpt coverage.
+### Stage 2: Building AI Agents from Scratch — No Frameworks — `stage-02-agents-from-scratch/`
+| Lesson | Title | Status |
+|---|---|---|
+| [L5](stage-02-agents-from-scratch/lesson-05/) | Function & Tool Calling Under the Hood: Tool Schemas, Dispatchers & Execution Loops | ✅ Available |
+| [L6](stage-02-agents-from-scratch/lesson-06/) | Building a Complete ReAct Agent in Pure Python (Reason → Act → Observe → Self-Correct) | ✅ Available |
+| [L7](stage-02-agents-from-scratch/lesson-07/) | Multi-Tool Agents: Safely Wiring File, Shell, SQL & HTTP API Tools Together | ✅ Available |
+| [L8](stage-02-agents-from-scratch/lesson-08/) | Production Loop Resilience: Retries, Timeouts, Max-Step Budgets, Streaming & Terminal Telemetry | ✅ Available |
 
-## Find your lesson
+### Stage 3: Model Context Protocol (MCP) Core Mastery — `stage-03-mcp-core-mastery/`
+| Lesson | Title | Status |
+|---|---|---|
+| [L9](stage-03-mcp-core-mastery/lesson-09/) | MCP Architecture Explained: Hosts, Clients, Servers, JSON-RPC 2.0 & Why MCP Replaces Custom Glue | ✅ Available |
+| [L10](stage-03-mcp-core-mastery/lesson-10/) | Building Your First Python MCP Server (`FastMCP`): Exposing Real Tools Live | ✅ Available |
+| L11 | MCP Primitives Deep Dive: Implementing Resources, Dynamic Resource Templates & Reusable Prompts | 🔜 Rolling out |
+| L12 | Live Protocol Debugging & Testing with the Official MCP Inspector | 🔜 Rolling out |
 
-Start with the [curriculum guide](curriculum/README.md), then open the workbook for [stages 1–10](curriculum/workbooks/stages-01-10.md), [stages 11–20](curriculum/workbooks/stages-11-20.md), or [stages 21–30](curriculum/workbooks/stages-21-30.md). Search for the lesson ID, such as `s20-l01`. Each entry identifies the practical, deliverable and acceptance criteria. The [material index](curriculum/materials.json) lists the supplied files for each lesson; it is navigation, not proof that a live integration has run. [Practice](practice/README.md) explains how to work through exercises rather than copying solutions.
+### Stage 4: Advanced & Production MCP Engineering (Lessons 13–16) — 🔜 Rolling out
+- **L13:** Building a TypeScript MCP Server & Comparing STDIO vs. Streamable HTTP Transports
+- **L14:** Building a Custom Multi-Server MCP Client: Dynamic Tool Discovery & Routing Across Servers
+- **L15:** Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents)
+- **L16:** Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker
 
-## Results and completion
+### Stage 5: Context Engineering, Memory & Agentic RAG (Lessons 17–20) — 🔜 Rolling out
+- **L17:** Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction
+- **L18:** Persistent Agent Memory: Short-Term Session State + Long-Term SQLite & Semantic Memory
+- **L19:** Classic RAG vs. Agentic RAG: Building a Local Hybrid Search Engine (BM25 + Embeddings)
+- **L20:** Self-Correcting Agentic RAG with Verified Citations—Exposed as a Reusable MCP Server
 
-Record the command, revision, dependencies and actual result of your own runs. Keep expected outcomes separate from observations; fixtures and test doubles do not certify a live model, browser session or deployment. See [recording results](evidence/README.md) and the [completion rubric](curriculum/completion-rubric.md). CI reports only the tests actually run for its commit.
+### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — 🔜 Rolling out
+- **L21:** Core Multi-Agent Patterns: Router, Parallel Fan-Out, Orchestrator-Worker & Evaluator-Optimizer
+- **L22:** Building a Multi-Agent Team from Scratch (Planner, Researcher, Executor & Reviewer)
+- **L23:** Stateful Agent Graphs with LangGraph: Nodes, Conditional Edges, State Reducers & Checkpointing
+- **L24:** Human-in-the-Loop (HITL) Workflows: Interrupts, Approval Gates, Edits & State Resume
 
-## Exercises and solutions
+### Stage 7: Modern Agent SDKs & Architecture Selection (Lessons 25–28) — 🔜 Rolling out
+- **L25:** OpenAI Agents SDK: Handoffs, Guardrails, Sessions & Native MCP Integration
+- **L26:** Anthropic / Claude Agent Patterns: Tool Use, Subagent Delegation & Computer-Use Workflows
+- **L27:** Role-Based Multi-Agent Collaboration with CrewAI & Structured Task Pipelines
+- **L28:** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark)
 
-Each project includes a starting implementation, runnable fixture, exercises and reference solutions or acceptance checks. First run the reference demo and tests, then implement the exercises. Keep test data separate from personal documents. For the digital twin, substitute only professional information you explicitly intend to use. For sales, email remains a draft until separately approved. The trading floor is paper-only and uses fictional prices; it has no brokerage connector.
+### Stage 8: Browser, Document & Sandboxed Execution Agents (Lessons 29–32) — 🔜 Rolling out
+- **L29:** Headless Browser & Web-Automation Agents with Playwright + MCP
+- **L30:** Multimodal & Document-Intelligence Agents: Extracting Structured Data from PDFs, Tables & Images
+- **L31:** Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers
+- **L32:** Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers
 
-## Credentials and operational boundaries
+### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔜 Rolling out
+- **L33:** Autonomous Terminal Coding Agent: Codebase Search, Patch Diffs & Test-Driven Self-Repair
+- **L34:** Automated Pull-Request Code Reviewer & Security Static-Analysis Agent (Git + MCP)
+- **L35:** CI/CD Pipeline Failure Triage Agent: Reading Build Logs, Pinpointing Root Cause & Proposing Fixes
+- **L36:** DevOps / SRE Incident Response Agent: Live Log/Metrics Investigation & Runbook Execution with HITL
 
-Copy `.env.example` locally only if an optional adapter needs it. Do not commit API keys, browser sessions, personal resumes or customer data. Start external demos with a small explicit budget. The browser and coding projects restrict their training tasks to local fixture sites and isolated workspaces. Human approval is an application control; a model saying “approved” is not approval.
+### Stage 10: Industry Track 2 — Cybersecurity & SOC Operations Agents (Lessons 37–40) — 🔜 Rolling out
+- **L37:** Threat-Intelligence & IOC Enrichment MCP Server + Automated Triage Agent
+- **L38:** Phishing Email & Suspicious URL Investigation Agent (Header, Domain & Payload Analysis)
+- **L39:** SIEM / Firewall Log Alert Investigation Agent: Correlating Events into an Incident Timeline
+- **L40:** Automated SOC Playbook & Executive Incident Report Generator (Evaluator-Optimizer Loop)
 
-## Licence
+### Stage 11: Industry Track 3 — Data Analytics, BI & Finance Agents (Lessons 41–44) — 🔜 Rolling out
+- **L41:** Safe Text-to-SQL & BI Analytics Agent (Read-Only Database MCP + Chart Generation)
+- **L42:** Invoice, Receipt & Financial Statement Extraction Agent (PDF → Validated Accounting Ledger)
+- **L43:** Automated Expense Reconciliation & Anomaly-Detection Agent with Audit Trail
+- **L44:** Financial & Market Research Analyst Agent: Multi-Source Synthesis with Verifiable Citations
 
-Code and original synthetic fixtures are licensed under [MIT](LICENSE). External framework documentation and dependencies retain their own licences. The source PDF is an Academy curriculum source and is not redistributed here.
+### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — 🔜 Rolling out
+- **L45:** Contract & Policy Compliance Review Agent: Clause Extraction, Risk Scoring & Redline Notes
+- **L46:** Privacy-First Healthcare Intake & Clinical Note Summarization Agent (Strict PII Redaction)
+- **L47:** Enterprise IT Helpdesk & Ticketing Agent: KB Grounding, Diagnostics & Escalation Routing
+- **L48:** HR Recruiting & Technical Resume-Screening Assistant with Bias-Control Rubrics & HITL
+
+### Stage 13: Industry Track 5 — Customer Support, E-Commerce, Sales & Marketing Agents (Lessons 49–52) — 🔜 Rolling out
+- **L49:** Multi-Channel Customer Support Agent: Order Lookup MCP, Policy Guardrails & Safe Refund Approval
+- **L50:** E-Commerce Catalog, Pricing & Competitor-Monitoring Agent (Playwright + Structured Reports)
+- **L51:** B2B Sales Research, Lead-Enrichment & Personalized Outreach Drafter (Human-Approved Sends)
+- **L52:** Content & Marketing Research Pipeline: Multi-Agent Brief, Fact-Check & Editorial QA System
+
+### Stage 14: Agent Security, Guardrails, Rigorous Evals & Observability (Lessons 53–56) — 🔜 Rolling out
+- **L53:** Defending Against Prompt Injection, Indirect Injection & MCP Tool Poisoning Attacks
+- **L54:** Input/Output Guardrails, PII Scrubbing, Secret Redaction & Tool-Policy Enforcement
+- **L55:** Evaluating Agents Like a Pro: Deterministic Tool-Call Suites & LLM-as-a-Judge Regression Evals
+- **L56:** Production Observability & Cost Engineering: Structured Tracing, Latency & Hybrid Local/Cloud Routing
+
+### Stage 15: Production Deployment & Flagship Multi-MCP Capstone (Lessons 57–60) — 🔜 Rolling out
+- **L57:** Building a Production Agent Backend: FastAPI, Async Streaming (SSE), Auth & Session Persistence
+- **L58:** Containerizing the Full Stack: Docker Compose with Multi-MCP Servers, Vector DB & Worker Queue
+- **L59:** Flagship Capstone Part 1 — Architecting & Building a Multi-Agent Enterprise Operations Platform
+- **L60:** Flagship Capstone Part 2 — End-to-End Security Audit, Automated Eval Gate & Production Launch
+
+---
+
+## Repository Layout
+```
+.
+├── README.md
+├── stage-01-foundations/
+│   ├── lesson-01/   lesson-02/   lesson-03/   lesson-04/
+├── stage-02-agents-from-scratch/
+│   ├── lesson-05/   lesson-06/   lesson-07/   lesson-08/
+└── stage-03-mcp-core-mastery/
+    ├── lesson-09/   lesson-10/
+```
+
+Every lesson folder has a `README.md` describing its files and the commands covered, plus the exact lab scripts used in the video.
+
+---
+
+© Emmanuel Corels Academy · [www.emmanuelcorels.com](https://www.emmanuelcorels.com)

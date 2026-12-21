@@ -1,0 +1,9 @@
+[project]
+name = "lesson-07-multi-tool-agent"
+version = "0.1.0"
+description = "Safe Multi-Tool AI Agent (File, Shell, SQL, HTTP) in Pure Python"
+requires-python = ">=3.11"
+dependencies = [
+    "openai>=1.60.0",
+    "python-dotenv>=1.0.0",
+]
