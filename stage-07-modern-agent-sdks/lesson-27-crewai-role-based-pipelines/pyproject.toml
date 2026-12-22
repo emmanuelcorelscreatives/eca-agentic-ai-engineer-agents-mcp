@@ -1,0 +1,15 @@
+[project]
+name = "crewai-role-pipelines"
+version = "0.1.0"
+description = "Lesson 27: Role-Based Multi-Agent Collaboration with CrewAI & Structured Task Pipelines"
+requires-python = ">=3.12"
+dependencies = [
+    "crewai>=1.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
