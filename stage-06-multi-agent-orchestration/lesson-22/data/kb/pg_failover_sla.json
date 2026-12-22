@@ -1,0 +1,42 @@
+{
+  "scenario_id": "pg_failover",
+  "title": "PostgreSQL Read-Replica Failover Runbook for Checkout API",
+  "service": "checkout-api",
+  "evidence": [
+    {
+      "card_id": "EV-01",
+      "source_file": "data/kb/pg_failover_sla.json",
+      "metric_key": "rto_target_seconds",
+      "value": "45",
+      "constraint_note": "Maximum Recovery Time Objective for Checkout API primary promotion is 45 seconds."
+    },
+    {
+      "card_id": "EV-02",
+      "source_file": "data/kb/pg_failover_sla.json",
+      "metric_key": "rpo_target_seconds",
+      "value": "5",
+      "constraint_note": "Verify streaming replication lag is at or below 5 seconds before running pg_ctl promote."
+    },
+    {
+      "card_id": "EV-03",
+      "source_file": "data/kb/pg_failover_sla.json",
+      "metric_key": "health_check_timeout_ms",
+      "value": "2500",
+      "constraint_note": "Health probe timeout must be 2500 ms (never use the legacy 15000 ms timeout)."
+    },
+    {
+      "card_id": "EV-04",
+      "source_file": "data/kb/pg_failover_sla.json",
+      "metric_key": "rollback_trigger",
+      "value": "If p99_checkout_latency_ms > 800 for 60s or write_error_rate > 1.5%, fence old primary and revert PgBouncer pool to standby-b",
+      "constraint_note": "Automated rollback trigger is mandatory before production sign-off."
+    },
+    {
+      "card_id": "EV-05",
+      "source_file": "data/kb/pg_failover_sla.json",
+      "metric_key": "promotion_commands",
+      "value": "pg_ctl promote -D /var/lib/postgresql/16/main && pgbouncer -R /etc/pgbouncer/pgbouncer.ini",
+      "constraint_note": "Runbook must include exact PostgreSQL 16 promotion and PgBouncer reload commands."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[project]
+name = "multi-agent-team"
+version = "1.0.0"
+description = "Framework-Free 4-Agent Engineering Team (Planner, Researcher, Executor, Reviewer) with Typed Blackboard & Mission Control UI"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.7.0",
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

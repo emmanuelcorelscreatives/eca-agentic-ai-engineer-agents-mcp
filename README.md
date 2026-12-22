@@ -108,7 +108,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — 🔜 Rolling out
 - **[L21](stage-06-multi-agent-orchestration/lesson-21/):** Core Multi-Agent Patterns: Router, Parallel Fan-Out, Orchestrator-Worker & Evaluator-Optimizer — ✅ Available
-- **L22:** Building a Multi-Agent Team from Scratch (Planner, Researcher, Executor & Reviewer)
+- **[L22](stage-06-multi-agent-orchestration/lesson-22/):** Building a Multi-Agent Team from Scratch (Planner, Researcher, Executor & Reviewer) — ✅ Available
 - **L23:** Stateful Agent Graphs with LangGraph: Nodes, Conditional Edges, State Reducers & Checkpointing
 - **L24:** Human-in-the-Loop (HITL) Workflows: Interrupts, Approval Gates, Edits & State Resume
 

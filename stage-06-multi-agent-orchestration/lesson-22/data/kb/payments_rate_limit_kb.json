@@ -1,0 +1,42 @@
+{
+  "scenario_id": "payments_rate_limit",
+  "title": "API Gateway Rate-Limit Rollout for Payments v3",
+  "service": "payments-v3",
+  "evidence": [
+    {
+      "card_id": "EV-01",
+      "source_file": "data/kb/payments_rate_limit_kb.json",
+      "metric_key": "rto_target_seconds",
+      "value": "30",
+      "constraint_note": "Policy rollback or bypass must complete within 30 seconds."
+    },
+    {
+      "card_id": "EV-02",
+      "source_file": "data/kb/payments_rate_limit_kb.json",
+      "metric_key": "burst_and_sustained_rps",
+      "value": "450 burst / 180 sustained RPS",
+      "constraint_note": "Token bucket must allow 450 RPS burst and 180 RPS sustained per merchant key."
+    },
+    {
+      "card_id": "EV-03",
+      "source_file": "data/kb/payments_rate_limit_kb.json",
+      "metric_key": "health_check_timeout_ms",
+      "value": "120",
+      "constraint_note": "Redis rate-limit store lookup timeout must be 120 ms with fail-open guard."
+    },
+    {
+      "card_id": "EV-04",
+      "source_file": "data/kb/payments_rate_limit_kb.json",
+      "metric_key": "rollback_trigger",
+      "value": "If 429_false_positive_rate > 0.5% for 120s, switch gateway policy to shadow_audit mode",
+      "constraint_note": "Automated shadow-mode rollback trigger is mandatory."
+    },
+    {
+      "card_id": "EV-05",
+      "source_file": "data/kb/payments_rate_limit_kb.json",
+      "metric_key": "promotion_commands",
+      "value": "envoy-ctl apply --policy payments-v3-ratelimit.yaml --mode enforce",
+      "constraint_note": "Runbook must include the exact Envoy gateway policy apply command."
+    }
+  ]
+}
