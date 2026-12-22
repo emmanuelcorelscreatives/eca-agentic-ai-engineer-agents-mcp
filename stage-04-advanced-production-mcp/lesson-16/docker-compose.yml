@@ -1,0 +1,21 @@
+services:
+  prod-remote-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: eca/prod-remote-mcp-server:1.0.0
+    ports:
+      - "127.0.0.1:3016:3016"
+    environment:
+      MCP_SIGNING_SECRET: ${MCP_SIGNING_SECRET:?Set MCP_SIGNING_SECRET in .env}
+      MCP_RATE_LIMIT_MAX: ${MCP_RATE_LIMIT_MAX:-5}
+      MCP_RATE_LIMIT_WINDOW_SEC: ${MCP_RATE_LIMIT_WINDOW_SEC:-60}
+      MCP_PORT: "3016"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped

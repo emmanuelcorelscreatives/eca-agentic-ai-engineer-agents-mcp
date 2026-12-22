@@ -1,0 +1,18 @@
+[project]
+name = "prod-remote-mcp-server"
+version = "1.0.0"
+description = "Lesson 16: Production Remote MCP Server with OAuth/Bearer Auth, Scoped Tool Permissions, Sliding-Window Rate Limiting & Docker"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.9.0,<2.0.0",
+    "starlette>=0.46.0",
+    "uvicorn>=0.34.0",
+    "httpx>=0.28.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src", "ui"]

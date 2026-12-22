@@ -89,13 +89,13 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | [L11](stage-03-mcp-core-mastery/lesson-11/) | MCP Primitives Deep Dive: Implementing Resources, Dynamic Resource Templates & Reusable Prompts | ✅ Available |
 | [L12](stage-03-mcp-core-mastery/lesson-12/) | Live Protocol Debugging & Testing with the Official MCP Inspector | ✅ Available |
 
-### Stage 4: Advanced & Production MCP Engineering — `stage-04-advanced-production-mcp/`
+### Stage 4: Advanced & Production MCP Engineering — `stage-04-advanced-production-mcp/` ✅ Complete
 | Lesson | Title | Status |
 |---|---|---|
 | [L13](stage-04-advanced-production-mcp/lesson-13/) | Building a TypeScript MCP Server & Comparing STDIO vs. Streamable HTTP Transports | ✅ Available |
 | [L14](stage-04-advanced-production-mcp/lesson-14/) | Building a Custom Multi-Server MCP Client: Dynamic Tool Discovery & Routing Across Servers | ✅ Available |
-| L15 | Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents) | 🔜 Rolling out |
-| L16 | Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker | 🔜 Rolling out |
+| [L15](stage-04-advanced-production-mcp/lesson-15/) | Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents) | ✅ Available |
+| [L16](stage-04-advanced-production-mcp/lesson-16/) | Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker | ✅ Available |
 
 ### Stage 5: Context Engineering, Memory & Agentic RAG (Lessons 17–20) — 🔜 Rolling out
 - **L17:** Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction
@@ -176,7 +176,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 ├── stage-03-mcp-core-mastery/
     ├── lesson-09/   lesson-10/   lesson-11/   lesson-12/
 └── stage-04-advanced-production-mcp/
-    └── lesson-13/
+    ├── lesson-13/   lesson-14/   lesson-15/   lesson-16/
 ```
 
 Every lesson folder has a `README.md` describing its files and the commands covered, plus the exact lab scripts used in the video.
