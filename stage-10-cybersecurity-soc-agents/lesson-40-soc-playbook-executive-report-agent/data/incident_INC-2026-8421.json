@@ -1,0 +1,78 @@
+{
+  "incident_id": "INC-2026-8421",
+  "organization": "Meridian Health Logistics",
+  "severity": "CRITICAL",
+  "status": "CONTAINED_POST_TRIAGE",
+  "detected_utc": "2026-12-22T14:12:00Z",
+  "contained_utc": "2026-12-22T14:57:00Z",
+  "time_to_contain_minutes": 45,
+  "regulated_data_impacted": {
+    "records_exfiltrated": 18450,
+    "exfiltration_mb": 142.8,
+    "jurisdictions": [
+      "EU_GDPR",
+      "US_SEC"
+    ],
+    "data_classes": [
+      "EU Customer Billing PII",
+      "Invoice Metadata"
+    ],
+    "gdpr_72h_deadline_utc": "2026-12-25T14:12:00Z",
+    "sec_8k_deadline_days": 4
+  },
+  "verified_iocs": {
+    "ips": [
+      "185.220.101.47",
+      "10.42.8.19"
+    ],
+    "domains": [
+      "sync-meridian-cdn.ru"
+    ],
+    "hashes": [
+      "e3b0c44298fc1c149afbf4c8996fb924"
+    ],
+    "accounts": [
+      "svc-vpn-fin"
+    ],
+    "hosts": [
+      "SRV-FIN-DB02"
+    ]
+  },
+  "evidence_items": [
+    {
+      "evidence_id": "EV-01",
+      "source": "PhishLens",
+      "mitre_id": "T1566.001",
+      "tactic": "Initial Access",
+      "summary": "Spearphishing attachment delivered macro dropper to finance contractor workstation."
+    },
+    {
+      "evidence_id": "EV-02",
+      "source": "ThreatPulse",
+      "mitre_id": "T1078",
+      "tactic": "Persistence",
+      "summary": "Stolen VPN credentials for svc-vpn-fin authenticated from Tor exit IP 185.220.101.47."
+    },
+    {
+      "evidence_id": "EV-03",
+      "source": "LogChronicle",
+      "mitre_id": "T1021.002",
+      "tactic": "Lateral Movement",
+      "summary": "SMB lateral pivot from VPN gateway to finance staging server SRV-FIN-DB02 (10.42.8.19)."
+    },
+    {
+      "evidence_id": "EV-04",
+      "source": "LogChronicle",
+      "mitre_id": "T1041",
+      "tactic": "Exfiltration",
+      "summary": "142.8 MB encrypted archive exfiltrated over HTTPS to C2 domain sync-meridian-cdn.ru."
+    },
+    {
+      "evidence_id": "EV-05",
+      "source": "EDR-Telemetry",
+      "mitre_id": "T1486",
+      "tactic": "Impact",
+      "summary": "Ransomware dropper hash e3b0c44298fc1c149afbf4c8996fb924 blocked before full disk encryption."
+    }
+  ]
+}

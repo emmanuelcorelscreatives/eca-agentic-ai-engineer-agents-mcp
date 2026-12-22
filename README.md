@@ -131,11 +131,13 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **L35:** CI/CD Pipeline Failure Triage Agent: Reading Build Logs, Pinpointing Root Cause & Proposing Fixes
 - **L36:** DevOps / SRE Incident Response Agent: Live Log/Metrics Investigation & Runbook Execution with HITL
 
-### Stage 10: Industry Track 2 — Cybersecurity & SOC Operations Agents (Lessons 37–40) — 🔜 Rolling out
-- **L37:** Threat-Intelligence & IOC Enrichment MCP Server + Automated Triage Agent
-- **L38:** Phishing Email & Suspicious URL Investigation Agent (Header, Domain & Payload Analysis)
-- **L39:** SIEM / Firewall Log Alert Investigation Agent: Correlating Events into an Incident Timeline
-- **L40:** Automated SOC Playbook & Executive Incident Report Generator (Evaluator-Optimizer Loop)
+### Stage 10: Industry Track 2 — Cybersecurity & SOC Operations Agents (Lessons 37–40) — ✅ Complete
+- ✅ **L37:** [Threat-Intelligence & IOC Enrichment MCP Server + Automated Triage Agent (ThreatPulse)](./stage-10-cybersecurity-soc-agents/lesson-37-threat-intel-ioc-enrichment-agent/)
+- ✅ **L38:** [Phishing Email & Suspicious URL Investigation Agent (PhishLens)](./stage-10-cybersecurity-soc-agents/lesson-38-phishing-email-url-investigation-agent/)
+- ✅ **L39:** [SIEM & Firewall Log Alert Investigation Agent (LogChronicle)](./stage-10-cybersecurity-soc-agents/lesson-39-siem-firewall-log-timeline-agent/)
+- ✅ **L40:** [Automated SOC Playbook & Executive Incident Report Generator with MCP — Evaluator-Optimizer Loop (PlaybookForge)](./stage-10-cybersecurity-soc-agents/lesson-40-soc-playbook-executive-report-agent/) — *(Stage 10 Finale)*
+- 🧩 **Stage 10 Mini-Challenge:** [End-to-End SOC Incident Chain & Rubric Gate (`challenge/` + `solution/`)](./stage-10-cybersecurity-soc-agents/stage-10-mini-challenge/)
+- 📄 **Stage 10 1-Page Cheat Sheet:** [Cybersecurity & SOC Operations Agents Reference PDF](./stage-10-cybersecurity-soc-agents/stage-10-cheatsheet.pdf)
 
 ### Stage 11: Industry Track 3 — Data Analytics, BI & Finance Agents (Lessons 41–44) — 🔜 Rolling out
 - **L41:** Safe Text-to-SQL & BI Analytics Agent (Read-Only Database MCP + Chart Generation)
