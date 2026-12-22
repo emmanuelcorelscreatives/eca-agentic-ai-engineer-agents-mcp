@@ -1,0 +1,16 @@
+[project]
+name = "persistent-agent-memory"
+version = "0.1.0"
+description = "Lesson 18: 3-Tier Persistent Agent Memory (Short-Term Session State + Long-Term SQLite & Local Semantic Memory)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

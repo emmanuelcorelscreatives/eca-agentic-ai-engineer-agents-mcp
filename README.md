@@ -102,8 +102,8 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | Lesson | Topic | Status |
 |---|---|---|
 | [L17](stage-05-context-memory-agentic-rag/lesson-17/) | Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction | ✅ Available |
-| L18 | Persistent Agent Memory: Short-Term Session State + Long-Term SQLite & Semantic Memory | 🔜 Next |
-| L19 | Production Agentic RAG: Hybrid Search, Reranking, Citations & Retrieval Verification | 🔜 Rolling out |
+| [L18](stage-05-context-memory-agentic-rag/lesson-18/) | Persistent Agent Memory: Short-Term Session State + Long-Term SQLite & Semantic Memory | ✅ Available |
+| L19 | Production Agentic RAG: Hybrid Search, Reranking, Citations & Retrieval Verification | 🔜 Next |
 | L20 | Context-Aware Multi-Document Research Agent (MCP + RAG + Citations Capstone) | 🔜 Rolling out |
 
 ### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — 🔜 Rolling out
