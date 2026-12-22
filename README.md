@@ -106,14 +106,14 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | [L19](stage-05-context-memory-agentic-rag/lesson-19/) | Classic RAG vs. Agentic RAG: Building a Local Hybrid Search Engine (BM25 + Embeddings) | ✅ Available |
 | [L20](stage-05-context-memory-agentic-rag/lesson-20/) | Self-Correcting Agentic RAG with Verified Citations — Exposed as a Reusable MCP Server | ✅ Available |
 
-### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — 🔜 Rolling out
+### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — ✅ Complete
 - **[L21](stage-06-multi-agent-orchestration/lesson-21/):** Core Multi-Agent Patterns: Router, Parallel Fan-Out, Orchestrator-Worker & Evaluator-Optimizer — ✅ Available
 - **[L22](stage-06-multi-agent-orchestration/lesson-22/):** Building a Multi-Agent Team from Scratch (Planner, Researcher, Executor & Reviewer) — ✅ Available
 - **Lesson 23 — Stateful Agent Graphs with LangGraph: Nodes, Conditional Edges, State Reducers & Checkpointing:** [`stage-06-multi-agent-orchestration/lesson-23/`](stage-06-multi-agent-orchestration/lesson-23/)
 - **Lesson 24 — Multi-Agent MCP Architecture: Shared & Scoped MCP Servers (Stage 6 Finale):** [`stage-06-multi-agent-orchestration/lesson-24/`](stage-06-multi-agent-orchestration/lesson-24/)
 
 ### Stage 7: Modern Agent SDKs & Architecture Selection (Lessons 25–28) — 🔜 Rolling out
-- **L25:** OpenAI Agents SDK: Handoffs, Guardrails, Sessions & Native MCP Integration
+- **[L25](stage-07-modern-agent-sdks/lesson-25/):** OpenAI Agents SDK: Handoffs, Guardrails, Sessions & Native MCP Integration — ✅ Available
 - **L26:** Anthropic / Claude Agent Patterns: Tool Use, Subagent Delegation & Computer-Use Workflows
 - **L27:** Role-Based Multi-Agent Collaboration with CrewAI & Structured Task Pipelines
 - **L28:** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark)
