@@ -63,7 +63,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ## Course Roadmap (15 Stages · 60 Lessons)
 
-**Lessons 1–12 are available now. Lessons 13–60 are rolling out serially** as each lesson is released.
+**Lessons 1–20 (Stages 1–5) are available now. Lessons 21–60 are rolling out serially** as each lesson is released.
 
 ### Stage 1: Foundations & Clean From-Scratch Lab Setup — `stage-01-foundations/`
 | Lesson | Title | Status |
@@ -97,14 +97,14 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | [L15](stage-04-advanced-production-mcp/lesson-15/) | Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents) | ✅ Available |
 | [L16](stage-04-advanced-production-mcp/lesson-16/) | Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker | ✅ Available |
 
-### Stage 5: Context Engineering, Memory & Agentic RAG — `stage-05-context-memory-agentic-rag/` 🚀 In Progress
+### Stage 5: Context Engineering, Memory & Agentic RAG — `stage-05-context-memory-agentic-rag/` ✅ Complete
 
 | Lesson | Topic | Status |
 |---|---|---|
 | [L17](stage-05-context-memory-agentic-rag/lesson-17/) | Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction | ✅ Available |
 | [L18](stage-05-context-memory-agentic-rag/lesson-18/) | Persistent Agent Memory: Short-Term Session State + Long-Term SQLite & Semantic Memory | ✅ Available |
 | [L19](stage-05-context-memory-agentic-rag/lesson-19/) | Classic RAG vs. Agentic RAG: Building a Local Hybrid Search Engine (BM25 + Embeddings) | ✅ Available |
-| L20 | Self-Correcting Agentic RAG with Verified Citations — Exposed as a Reusable MCP Server | 🔜 Next |
+| [L20](stage-05-context-memory-agentic-rag/lesson-20/) | Self-Correcting Agentic RAG with Verified Citations — Exposed as a Reusable MCP Server | ✅ Available |
 
 ### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — 🔜 Rolling out
 - **L21:** Core Multi-Agent Patterns: Router, Parallel Fan-Out, Orchestrator-Worker & Evaluator-Optimizer
