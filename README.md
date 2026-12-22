@@ -93,7 +93,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | Lesson | Title | Status |
 |---|---|---|
 | [L13](stage-04-advanced-production-mcp/lesson-13/) | Building a TypeScript MCP Server & Comparing STDIO vs. Streamable HTTP Transports | ✅ Available |
-| L14 | Building a Custom Multi-Server MCP Client: Dynamic Tool Discovery & Routing Across Servers | 🔜 Rolling out |
+| [L14](stage-04-advanced-production-mcp/lesson-14/) | Building a Custom Multi-Server MCP Client: Dynamic Tool Discovery & Routing Across Servers | ✅ Available |
 | L15 | Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents) | 🔜 Rolling out |
 | L16 | Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker | 🔜 Rolling out |
 

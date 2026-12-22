@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "ops": {
+      "transport": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "servers/ops_stdio_server.py"],
+      "description": "Operations Telemetry & Incident Server (Local STDIO)"
+    },
+    "deploy": {
+      "transport": "streamable_http",
+      "url": "http://127.0.0.1:3014/mcp",
+      "description": "Release & Deployment Pipeline Server (Streamable HTTP)"
+    }
+  }
+}
