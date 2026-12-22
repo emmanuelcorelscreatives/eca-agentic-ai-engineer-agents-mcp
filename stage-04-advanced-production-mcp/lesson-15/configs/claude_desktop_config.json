@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "workspace-ops": {
+      "command": "/usr/local/bin/uv",
+      "args": [
+        "--directory",
+        "/ABSOLUTE/PATH/TO/mcp-host-configs-lab",
+        "run",
+        "python",
+        "servers/workspace_ops_server.py",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "WORKSPACE_ROOT": "/ABSOLUTE/PATH/TO/mcp-host-configs-lab/sample_workspace",
+        "OPS_ENV": "claude-desktop"
+      }
+    }
+  }
+}

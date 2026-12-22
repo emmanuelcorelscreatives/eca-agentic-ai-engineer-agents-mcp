@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "workspace-ops-stdio": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "${workspaceFolder}",
+        "run",
+        "python",
+        "servers/workspace_ops_server.py",
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "WORKSPACE_ROOT": "${workspaceFolder}/sample_workspace",
+        "OPS_ENV": "cursor-dev"
+      }
+    },
+    "workspace-ops-http": {
+      "url": "http://127.0.0.1:3015/mcp"
+    }
+  }
+}
