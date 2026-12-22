@@ -1,0 +1,17 @@
+[project]
+name = "claude-agent-patterns"
+version = "0.1.0"
+description = "Lesson 26: Anthropic / Claude Agent Patterns — Tool Use, Subagent Delegation & Computer-Use Workflows"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.45.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "pydantic>=2.9.0",
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

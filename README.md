@@ -114,7 +114,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ### Stage 7: Modern Agent SDKs & Architecture Selection (Lessons 25–28) — 🔜 Rolling out
 - **[L25](stage-07-modern-agent-sdks/lesson-25/):** OpenAI Agents SDK: Handoffs, Guardrails, Sessions & Native MCP Integration — ✅ Available
-- **L26:** Anthropic / Claude Agent Patterns: Tool Use, Subagent Delegation & Computer-Use Workflows
+- **[L26](stage-07-modern-agent-sdks/lesson-26-anthropic-claude-agent-patterns/):** Anthropic / Claude Agent Patterns: Tool Use, Subagent Delegation & Computer-Use Workflows — ✅ Available
 - **L27:** Role-Based Multi-Agent Collaboration with CrewAI & Structured Task Pipelines
 - **L28:** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark)
 
