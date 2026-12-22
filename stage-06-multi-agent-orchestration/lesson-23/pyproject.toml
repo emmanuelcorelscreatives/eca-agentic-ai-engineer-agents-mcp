@@ -1,0 +1,20 @@
+[project]
+name = "langgraph-stateful-agent"
+version = "0.1.0"
+description = "Lesson 23: Stateful Agent Graphs with LangGraph (Nodes, Conditional Edges, State Reducers & SQLite Checkpointing)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.3.0",
+    "langgraph-checkpoint-sqlite>=2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
