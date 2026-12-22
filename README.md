@@ -97,11 +97,14 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 | [L15](stage-04-advanced-production-mcp/lesson-15/) | Connecting Your Custom MCP Servers to Real Hosts (Cursor, Claude Desktop & Custom CLI Agents) | ✅ Available |
 | [L16](stage-04-advanced-production-mcp/lesson-16/) | Production Remote MCP Servers: OAuth/Bearer Auth, Scoped Permissions, Rate Limiting & Docker | ✅ Available |
 
-### Stage 5: Context Engineering, Memory & Agentic RAG (Lessons 17–20) — 🔜 Rolling out
-- **L17:** Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction
-- **L18:** Persistent Agent Memory: Short-Term Session State + Long-Term SQLite & Semantic Memory
-- **L19:** Classic RAG vs. Agentic RAG: Building a Local Hybrid Search Engine (BM25 + Embeddings)
-- **L20:** Self-Correcting Agentic RAG with Verified Citations—Exposed as a Reusable MCP Server
+### Stage 5: Context Engineering, Memory & Agentic RAG — `stage-05-context-memory-agentic-rag/` 🚀 In Progress
+
+| Lesson | Topic | Status |
+|---|---|---|
+| [L17](stage-05-context-memory-agentic-rag/lesson-17/) | Context Engineering & Token Budgeting: Stopping Context Rot with Sliding Windows & Compaction | ✅ Available |
+| L18 | Persistent Agent Memory: Short-Term Session State + Long-Term SQLite & Semantic Memory | 🔜 Next |
+| L19 | Production Agentic RAG: Hybrid Search, Reranking, Citations & Retrieval Verification | 🔜 Rolling out |
+| L20 | Context-Aware Multi-Document Research Agent (MCP + RAG + Citations Capstone) | 🔜 Rolling out |
 
 ### Stage 6: Multi-Agent Patterns & Stateful Orchestration (Lessons 21–24) — 🔜 Rolling out
 - **L21:** Core Multi-Agent Patterns: Router, Parallel Fan-Out, Orchestrator-Worker & Evaluator-Optimizer
@@ -175,8 +178,10 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 │   ├── lesson-05/   lesson-06/   lesson-07/   lesson-08/
 ├── stage-03-mcp-core-mastery/
     ├── lesson-09/   lesson-10/   lesson-11/   lesson-12/
-└── stage-04-advanced-production-mcp/
-    ├── lesson-13/   lesson-14/   lesson-15/   lesson-16/
+├── stage-04-advanced-production-mcp/
+│   ├── lesson-13/   lesson-14/   lesson-15/   lesson-16/
+└── stage-05-context-memory-agentic-rag/
+    └── lesson-17/
 ```
 
 Every lesson folder has a `README.md` describing its files and the commands covered, plus the exact lab scripts used in the video.
