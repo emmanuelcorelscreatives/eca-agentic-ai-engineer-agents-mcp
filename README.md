@@ -126,6 +126,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔄 Rolling out (L33 Live)
 - ✅ **L33:** [Autonomous Terminal Coding Agent: Codebase Search, Patch Diffs & Test-Driven Self-Repair](./stage-09-swe-devops-agents/lesson-33-autonomous-coding-agent/)
+- **Lesson 34:** [Automated Pull-Request Code Reviewer & Security Static-Analysis Agent with MCP (SentinelPR)](stage-09-swe-devops-agents/lesson-34-pr-reviewer-security-agent/)
 - **L34:** Automated Pull-Request Code Reviewer & Security Static-Analysis Agent (Git + MCP)
 - **L35:** CI/CD Pipeline Failure Triage Agent: Reading Build Logs, Pinpointing Root Cause & Proposing Fixes
 - **L36:** DevOps / SRE Incident Response Agent: Live Log/Metrics Investigation & Runbook Execution with HITL

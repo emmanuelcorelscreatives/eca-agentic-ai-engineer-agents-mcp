@@ -1,0 +1,40 @@
+diff --git a/payments_api.py b/payments_api.py
+new file mode 100644
+index 0000000..c44e92d
+--- /dev/null
++++ b/payments_api.py
+@@ -0,0 +1,21 @@
++"""Payments & Billing Microservice API (PR #142 Remediated Revision)."""
++
++import os
++import sqlite3
++import requests
++
++STRIPE_SECRET = os.environ.get("STRIPE_SECRET", "")
++
++
++def fetch_user_invoices(conn: sqlite3.Connection, user_id: str) -> list[tuple]:
++    cursor = conn.cursor()
++    cursor.execute("SELECT * FROM invoices WHERE user_id = ?", (user_id,))
++    return cursor.fetchall()
++
++
++def notify_billing_webhook(payload: dict) -> int:
++    headers = {"Authorization": f"Bearer {STRIPE_SECRET}"}
++    resp = requests.post("https://hooks.billing.internal/notify", json=payload, headers=headers, timeout=10)
++    return resp.status_code
+diff --git a/auth_utils.py b/auth_utils.py
+new file mode 100644
+index 0000000..9b1e60f
+--- /dev/null
++++ b/auth_utils.py
+@@ -0,0 +1,10 @@
++"""Authentication & Audit Signature Helper (PR #142 Remediated Revision)."""
++
++import subprocess
++
++
++def verify_audit_signature(token_path: str) -> str:
++    cmd = ["openssl", "dgst", "-sha256", token_path]
++    result = subprocess.run(cmd, shell=False, capture_output=True, text=True, check=True)
++    return result.stdout.strip()
