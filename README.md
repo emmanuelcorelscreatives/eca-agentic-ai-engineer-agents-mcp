@@ -119,7 +119,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **[L28](stage-07-modern-agent-sdks/lesson-28-framework-decision-matrix-benchmark/):** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark) — ✅ Available
 
 ### Stage 8: Browser, Document & Sandboxed Execution Agents (Lessons 29–32) — 🔜 Rolling out
-- **L29:** Headless Browser & Web-Automation Agents with Playwright + MCP
+- **L29:** [Headless Browser & Web-Automation Agents with Playwright + MCP](stage-08-browser-document-sandbox-agents/lesson-29-playwright-mcp-browser-agents/) — ✅ Live
 - **L30:** Multimodal & Document-Intelligence Agents: Extracting Structured Data from PDFs, Tables & Images
 - **L31:** Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers
 - **L32:** Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers

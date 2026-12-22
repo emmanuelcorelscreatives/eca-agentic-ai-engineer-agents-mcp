@@ -1,0 +1,13 @@
+[project]
+name = "playwright-mcp-browser-agents"
+version = "1.0.0"
+description = "Lesson 29: Headless Browser & Web-Automation Agents with Playwright + MCP (Emmanuel Corels Academy)"
+requires-python = ">=3.11"
+dependencies = [
+    "playwright>=1.49.0",
+    "mcp>=1.2.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+]
