@@ -110,8 +110,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **[L21](stage-06-multi-agent-orchestration/lesson-21/):** Core Multi-Agent Patterns: Router, Parallel Fan-Out, Orchestrator-Worker & Evaluator-Optimizer — ✅ Available
 - **[L22](stage-06-multi-agent-orchestration/lesson-22/):** Building a Multi-Agent Team from Scratch (Planner, Researcher, Executor & Reviewer) — ✅ Available
 - **Lesson 23 — Stateful Agent Graphs with LangGraph: Nodes, Conditional Edges, State Reducers & Checkpointing:** [`stage-06-multi-agent-orchestration/lesson-23/`](stage-06-multi-agent-orchestration/lesson-23/)
-- **L23:** Stateful Agent Graphs with LangGraph: Nodes, Conditional Edges, State Reducers & Checkpointing
-- **L24:** Human-in-the-Loop (HITL) Workflows: Interrupts, Approval Gates, Edits & State Resume
+- **Lesson 24 — Multi-Agent MCP Architecture: Shared & Scoped MCP Servers (Stage 6 Finale):** [`stage-06-multi-agent-orchestration/lesson-24/`](stage-06-multi-agent-orchestration/lesson-24/)
 
 ### Stage 7: Modern Agent SDKs & Architecture Selection (Lessons 25–28) — 🔜 Rolling out
 - **L25:** OpenAI Agents SDK: Handoffs, Guardrails, Sessions & Native MCP Integration

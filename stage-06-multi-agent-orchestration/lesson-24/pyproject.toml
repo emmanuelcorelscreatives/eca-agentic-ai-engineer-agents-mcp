@@ -1,0 +1,18 @@
+[project]
+name = "multi-agent-mcp-arch"
+version = "0.1.0"
+description = "Lesson 24: Multi-Agent MCP Architecture — Shared & Scoped MCP Servers with Role-Based Capability Enforcement"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.6.0,<2.0.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
