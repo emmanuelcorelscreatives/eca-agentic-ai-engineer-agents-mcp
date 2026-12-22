@@ -124,8 +124,8 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - ✅ **L31:** [Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers](./stage-08-browser-document-sandbox-agents/lesson-31-safe-code-execution-sandboxing/)
 - ✅ **L32:** [Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers](./stage-08-browser-document-sandbox-agents/lesson-32-event-driven-scheduled-agents/) — *(Stage 8 Finale)*
 
-### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔜 Rolling out
-- **L33:** Autonomous Terminal Coding Agent: Codebase Search, Patch Diffs & Test-Driven Self-Repair
+### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔄 Rolling out (L33 Live)
+- ✅ **L33:** [Autonomous Terminal Coding Agent: Codebase Search, Patch Diffs & Test-Driven Self-Repair](./stage-09-swe-devops-agents/lesson-33-autonomous-coding-agent/)
 - **L34:** Automated Pull-Request Code Reviewer & Security Static-Analysis Agent (Git + MCP)
 - **L35:** CI/CD Pipeline Failure Triage Agent: Reading Build Logs, Pinpointing Root Cause & Proposing Fixes
 - **L36:** DevOps / SRE Incident Response Agent: Live Log/Metrics Investigation & Runbook Execution with HITL
