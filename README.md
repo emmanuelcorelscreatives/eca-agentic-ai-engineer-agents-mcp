@@ -118,11 +118,11 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **[L27](stage-07-modern-agent-sdks/lesson-27-crewai-role-based-pipelines/):** Role-Based Multi-Agent Collaboration with CrewAI & Structured Task Pipelines — ✅ Available
 - **[L28](stage-07-modern-agent-sdks/lesson-28-framework-decision-matrix-benchmark/):** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark) — ✅ Available
 
-### Stage 8: Browser, Document & Sandboxed Execution Agents (Lessons 29–32) — 🔜 Rolling out
+### Stage 8: Browser, Document & Sandboxed Execution Agents (Lessons 29–32) — ✅ Complete
 - **L29:** [Headless Browser & Web-Automation Agents with Playwright + MCP](stage-08-browser-document-sandbox-agents/lesson-29-playwright-mcp-browser-agents/) — ✅ Live
 - **[L30](stage-08-browser-document-sandbox-agents/lesson-30-multimodal-document-intelligence-agents/):** Multimodal & Document-Intelligence Agents: Extracting Structured Data from PDFs, Tables & Images — ✅ Live
 - ✅ **L31:** [Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers](./stage-08-browser-document-sandbox-agents/lesson-31-safe-code-execution-sandboxing/)
-- **L32:** Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers
+- ✅ **L32:** [Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers](./stage-08-browser-document-sandbox-agents/lesson-32-event-driven-scheduled-agents/) — *(Stage 8 Finale)*
 
 ### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔜 Rolling out
 - **L33:** Autonomous Terminal Coding Agent: Codebase Search, Patch Diffs & Test-Driven Self-Repair
