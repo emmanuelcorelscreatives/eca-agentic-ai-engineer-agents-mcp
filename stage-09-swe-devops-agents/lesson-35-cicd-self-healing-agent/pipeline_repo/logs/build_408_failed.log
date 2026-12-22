@@ -1,0 +1,13 @@
+[2026-12-22 17:42:01 UTC] === PIPELINE billing-service-ci | BUILD #408 STARTED ===
+[2026-12-22 17:42:02 UTC] [STAGE 1/3] install-and-lint :: reading requirements.lock
+[2026-12-22 17:42:02 UTC] ERROR: Dependency pin drift detected in requirements.lock: found pydantic==1.10.0, app/billing.py requires pydantic>=2.0.0 (ConfigDict, model_dump)
+[2026-12-22 17:42:02 UTC] ImportError: cannot import name 'ConfigDict' from 'pydantic' (pydantic==1.10.0)
+[2026-12-22 17:42:02 UTC] [STAGE 1/3] install-and-lint :: FAILED (exit_code=1, duration=0.42s)
+[2026-12-22 17:42:03 UTC] [STAGE 2/3] unit-tests :: running pytest tests/test_billing.py
+[2026-12-22 17:42:03 UTC] E   KeyError: 'BILLING_CURRENCY'
+[2026-12-22 17:42:03 UTC] ERROR: Missing required CI environment variable BILLING_CURRENCY=USD in ci_pipeline.yaml (unit-tests.env)
+[2026-12-22 17:42:03 UTC] [STAGE 2/3] unit-tests :: FAILED (exit_code=1, duration=0.38s)
+[2026-12-22 17:42:04 UTC] [STAGE 3/3] package-verify :: running pytest tests/test_billing.py --timeout=1
+[2026-12-22 17:42:05 UTC] TimeoutError: 2-step contract verification exceeded pytest --timeout=1 (retries=0; requires --timeout=15 and retries>=2)
+[2026-12-22 17:42:05 UTC] [STAGE 3/3] package-verify :: FAILED (exit_code=124, duration=1.02s)
+[2026-12-22 17:42:05 UTC] === BUILD #408 FAILED | 0/3 STAGES PASSED | DEPLOYMENT BLOCKED ===

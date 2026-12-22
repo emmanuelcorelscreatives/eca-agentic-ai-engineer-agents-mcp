@@ -1,0 +1,19 @@
+pipeline: billing-service-ci
+build_number: 408
+stages:
+  - name: install-and-lint
+    description: Verify lockfile dependency pins and Python syntax
+    requirements_file: requirements.lock
+    min_pydantic_major: 2
+  - name: unit-tests
+    description: Run billing unit test suite
+    env:
+      APP_ENV: ci
+      LOG_LEVEL: info
+    command: pytest tests/test_billing.py
+  - name: package-verify
+    description: Two-step integration contract verification
+    pytest_timeout: 1
+    retries: 0
+    required_timeout: 15
+    command: pytest tests/test_billing.py --timeout=1
