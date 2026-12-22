@@ -1,0 +1,8 @@
+{
+  "service": "checkout-api",
+  "deploy_version": "v2.14.3",
+  "db_pool_max_connections": 20,
+  "idle_tx_timeout_sec": 0,
+  "status": "DEGRADED",
+  "applied_runbooks": []
+}

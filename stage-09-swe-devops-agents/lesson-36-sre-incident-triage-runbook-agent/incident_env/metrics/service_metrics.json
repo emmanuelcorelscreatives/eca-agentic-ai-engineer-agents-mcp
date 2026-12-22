@@ -1,0 +1,18 @@
+{
+  "incident_id": "INC-9042",
+  "severity": "SEV-1",
+  "status": "ACTIVE",
+  "service": "checkout-api",
+  "deploy_version": "v2.14.3",
+  "p99_latency_ms": 4820,
+  "error_503_rate_pct": 34.8,
+  "db_pool_used": 20,
+  "db_pool_max": 20,
+  "idle_tx_leaked": 16,
+  "waiting_clients": 63,
+  "slo_target_p99_ms": 250,
+  "slo_target_503_pct": 0.5,
+  "slo_breached": true,
+  "mttd_seconds": 12,
+  "mttr_seconds": null
+}

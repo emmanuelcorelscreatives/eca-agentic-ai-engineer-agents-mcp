@@ -1,0 +1,3 @@
+{"ts": "2026-12-22T14:03:10Z", "service": "db-pool", "level": "WARN", "max_connections": 20, "active": 16, "idle_in_transaction": 11, "deploy": "v2.14.3", "msg": "Idle-in-transaction count climbing after v2.14.3"}
+{"ts": "2026-12-22T14:03:52Z", "service": "db-pool", "level": "ERROR", "max_connections": 20, "active": 20, "idle_in_transaction": 16, "waiting_clients": 47, "error_code": "PG_POOL_EXHAUSTED", "msg": "Pool saturated: 16/20 sockets held by leaked idle transactions"}
+{"ts": "2026-12-22T14:04:20Z", "service": "db-pool", "level": "ERROR", "max_connections": 20, "active": 20, "idle_in_transaction": 16, "waiting_clients": 63, "error_code": "PG_POOL_EXHAUSTED", "msg": "New connections rejected; idle_tx_timeout_sec=0"}

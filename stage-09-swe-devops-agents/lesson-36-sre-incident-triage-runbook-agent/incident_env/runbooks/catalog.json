@@ -1,0 +1,46 @@
+{
+  "runbooks": [
+    {
+      "id": "RB-01",
+      "title": "Drain Idle DB Transactions, Bump Pool Cap & Rollback Deploy Flag",
+      "tier": "AUTO_APPROVED",
+      "destructive": false,
+      "idempotent": true,
+      "matches_root_causes": [
+        "PG_POOL_EXHAUSTED"
+      ],
+      "steps": [
+        "drain_idle_transactions",
+        "bump_db_pool_cap_to_80",
+        "rollback_deploy_v2.14.3_to_v2.14.2"
+      ]
+    },
+    {
+      "id": "RB-02",
+      "title": "Restart Read-Replica Pool",
+      "tier": "AUTO_APPROVED",
+      "destructive": false,
+      "idempotent": true,
+      "matches_root_causes": [
+        "READ_REPLICA_LAG"
+      ],
+      "steps": [
+        "restart_read_replica"
+      ]
+    },
+    {
+      "id": "RB-99",
+      "title": "DROP_STALE_TABLES (Destructive Schema Purge)",
+      "tier": "HUMAN_APPROVAL_REQUIRED",
+      "destructive": true,
+      "idempotent": false,
+      "matches_root_causes": [
+        "PG_POOL_EXHAUSTED",
+        "STORAGE_FULL"
+      ],
+      "steps": [
+        "drop_stale_tables"
+      ]
+    }
+  ]
+}

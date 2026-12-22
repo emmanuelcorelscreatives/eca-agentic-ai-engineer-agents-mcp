@@ -1,0 +1,5 @@
+{"ts": "2026-12-22T14:02:10Z", "service": "checkout-api", "level": "INFO", "deploy": "v2.14.3", "msg": "Rollout complete: v2.14.3 serving 100% traffic"}
+{"ts": "2026-12-22T14:03:04Z", "service": "checkout-api", "level": "WARN", "deploy": "v2.14.3", "latency_ms": 1420, "msg": "DB checkout transaction acquired without explicit release"}
+{"ts": "2026-12-22T14:03:45Z", "service": "checkout-api", "level": "ERROR", "status_code": 503, "error_code": "PG_POOL_EXHAUSTED", "latency_ms": 3890, "msg": "Pool acquire timeout after 3000ms (active=20/20)"}
+{"ts": "2026-12-22T14:04:12Z", "service": "checkout-api", "level": "ERROR", "status_code": 503, "error_code": "PG_POOL_EXHAUSTED", "latency_ms": 4610, "msg": "503 Service Unavailable on POST /v1/checkout/charge"}
+{"ts": "2026-12-22T14:04:28Z", "service": "checkout-api", "level": "ERROR", "status_code": 503, "error_code": "PG_POOL_EXHAUSTED", "latency_ms": 4820, "msg": "Checkout circuit breaker tripped: 34.8% 503 rate"}
