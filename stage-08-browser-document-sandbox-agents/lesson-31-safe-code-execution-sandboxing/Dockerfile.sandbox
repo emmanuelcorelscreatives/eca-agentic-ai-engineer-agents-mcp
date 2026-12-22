@@ -1,0 +1,16 @@
+# Hardened ephemeral Python sandbox image (Emmanuel Corels Academy - Stage 8, Lesson 31)
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp
+
+# Remove unnecessary networking binaries if present and create unprivileged sandbox user
+RUN rm -f /usr/bin/curl /usr/bin/wget /usr/bin/nc 2>/dev/null || true && \
+    groupadd --gid 65532 sandbox && \
+    useradd --uid 65532 --gid 65532 --no-create-home --shell /usr/sbin/nologin sandbox
+
+WORKDIR /workspace
+USER 65532:65532
+
+ENTRYPOINT ["python3", "-I", "-B"]

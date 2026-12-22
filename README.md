@@ -121,7 +121,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 ### Stage 8: Browser, Document & Sandboxed Execution Agents (Lessons 29–32) — 🔜 Rolling out
 - **L29:** [Headless Browser & Web-Automation Agents with Playwright + MCP](stage-08-browser-document-sandbox-agents/lesson-29-playwright-mcp-browser-agents/) — ✅ Live
 - **[L30](stage-08-browser-document-sandbox-agents/lesson-30-multimodal-document-intelligence-agents/):** Multimodal & Document-Intelligence Agents: Extracting Structured Data from PDFs, Tables & Images — ✅ Live
-- **L31:** Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers
+- ✅ **L31:** [Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers](./stage-08-browser-document-sandbox-agents/lesson-31-safe-code-execution-sandboxing/)
 - **L32:** Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers
 
 ### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔜 Rolling out
