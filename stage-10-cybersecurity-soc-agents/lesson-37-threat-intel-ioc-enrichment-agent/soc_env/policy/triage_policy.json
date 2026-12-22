@@ -1,0 +1,11 @@
+{
+  "version": "2.1",
+  "thresholds": {
+    "suppress_max": 29,
+    "monitor_max": 69,
+    "critical_min": 70
+  },
+  "allowlisted_cdn_max_score": 10,
+  "firewall_block_requires_human_approval": true,
+  "auto_edr_quarantine_on_critical": true
+}

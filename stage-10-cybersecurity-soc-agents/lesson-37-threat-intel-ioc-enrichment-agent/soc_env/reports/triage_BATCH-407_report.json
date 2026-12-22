@@ -1,0 +1,135 @@
+{
+  "batch_id": "BATCH-407",
+  "generated_at": "2026-12-22T20:32:22Z",
+  "affected_host": "FIN-WS-019",
+  "metrics": {
+    "total_iocs": 4,
+    "critical_escalated": 3,
+    "false_positives_suppressed": 1,
+    "campaigns_detected": 1,
+    "firewall_blocks_pending_approval": 2
+  },
+  "enriched_indicators": [
+    {
+      "indicator": "151.101.1.69",
+      "ioc_type": "ip",
+      "vt_detections": "1/72",
+      "abuseipdb_confidence": 8,
+      "otx_pulses": 1,
+      "allowlisted": true,
+      "cdn_provider": "Fastly Global CDN",
+      "risk_score": 7,
+      "verdict": "SUPPRESS_FALSE_POSITIVE",
+      "malware_family": null,
+      "campaign_id": null,
+      "mitre_attack": [],
+      "notes": "Single stale community blocklist entry from 190 days ago; verified Fastly CDN."
+    },
+    {
+      "indicator": "login-microsoft-sec.support",
+      "ioc_type": "domain",
+      "vt_detections": "29/72",
+      "abuseipdb_confidence": 0,
+      "otx_pulses": 14,
+      "allowlisted": false,
+      "cdn_provider": null,
+      "risk_score": 81,
+      "verdict": "CRITICAL_CONTAIN_AND_ESCALATE",
+      "malware_family": "ShadowDrop Phishing Kit",
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "mitre_attack": [
+        "T1566.002",
+        "T1071.001"
+      ],
+      "notes": "Freshly registered credential-harvesting and stage-1 loader domain."
+    },
+    {
+      "indicator": "185.220.101.44",
+      "ioc_type": "ip",
+      "vt_detections": "48/72",
+      "abuseipdb_confidence": 96,
+      "otx_pulses": 31,
+      "allowlisted": false,
+      "cdn_provider": null,
+      "risk_score": 100,
+      "verdict": "CRITICAL_CONTAIN_AND_ESCALATE",
+      "malware_family": "LummaC2 Beacon",
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "mitre_attack": [
+        "T1071.001",
+        "T1041"
+      ],
+      "notes": "Active HTTPS C2 server receiving exfiltrated session tokens."
+    },
+    {
+      "indicator": "9b74c9897bac770ffc029102a200c5de",
+      "ioc_type": "hash",
+      "vt_detections": "54/72",
+      "abuseipdb_confidence": 0,
+      "otx_pulses": 22,
+      "allowlisted": false,
+      "cdn_provider": null,
+      "risk_score": 84,
+      "verdict": "CRITICAL_CONTAIN_AND_ESCALATE",
+      "malware_family": "ShadowDrop Loader",
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "mitre_attack": [
+        "T1059.001",
+        "T1105"
+      ],
+      "notes": "PowerShell-invoking dropper svchost_updater.exe observed beaconing to 185.220.101.44."
+    }
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "indicators": [
+        "login-microsoft-sec.support",
+        "185.220.101.44",
+        "9b74c9897bac770ffc029102a200c5de"
+      ],
+      "malware_families": [
+        "ShadowDrop Phishing Kit",
+        "LummaC2 Beacon",
+        "ShadowDrop Loader"
+      ],
+      "mitre_attack": [
+        "T1566.002",
+        "T1071.001",
+        "T1041",
+        "T1059.001",
+        "T1105"
+      ],
+      "max_risk_score": 100
+    }
+  ],
+  "response_actions": [
+    {
+      "indicator": "151.101.1.69",
+      "action": "SUPPRESS_ALERT",
+      "status": "AUTO_EXECUTED",
+      "reason": "Allowlisted CDN (Fastly Global CDN)"
+    },
+    {
+      "indicator": "login-microsoft-sec.support",
+      "action": "EDGE_FIREWALL_BLOCK",
+      "target": "login-microsoft-sec.support",
+      "status": "PENDING_HUMAN_APPROVAL",
+      "reason": "Requires human-in-the-loop sign-off to prevent accidental self-DoS"
+    },
+    {
+      "indicator": "185.220.101.44",
+      "action": "EDGE_FIREWALL_BLOCK",
+      "target": "185.220.101.44",
+      "status": "PENDING_HUMAN_APPROVAL",
+      "reason": "Requires human-in-the-loop sign-off to prevent accidental self-DoS"
+    },
+    {
+      "indicator": "9b74c9897bac770ffc029102a200c5de",
+      "action": "EDR_QUARANTINE_HOST",
+      "target": "FIN-WS-019",
+      "status": "AUTO_EXECUTED",
+      "reason": "Confirmed malware dropper (ShadowDrop Loader)"
+    }
+  ]
+}

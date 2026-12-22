@@ -1,0 +1,28 @@
+{
+  "batch_id": "BATCH-407",
+  "received_at": "2026-12-22T02:15:00Z",
+  "source_siem": "SentinelEdge-SOC-01",
+  "affected_host": "FIN-WS-019",
+  "raw_alerts": [
+    {
+      "alert_id": "ALRT-7701",
+      "raw_indicator": "151.101.1.69",
+      "context": "Outbound TLS 443 from FIN-WS-019 to docs CDN"
+    },
+    {
+      "alert_id": "ALRT-7702",
+      "raw_indicator": "hxxps://login-microsoft-sec[.]support/auth",
+      "context": "Email gateway click log from payroll user"
+    },
+    {
+      "alert_id": "ALRT-7703",
+      "raw_indicator": "185.220.101.44",
+      "context": "Repeated 60-second HTTPS beacons from FIN-WS-019"
+    },
+    {
+      "alert_id": "ALRT-7704",
+      "raw_indicator": "9b74c9897bac770ffc029102a200c5de",
+      "context": "EDR process creation hash for svchost_updater.exe"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "allowlisted_cdns": {
+    "151.101.1.69": {
+      "provider": "Fastly Global CDN",
+      "asn": "AS54113",
+      "reason": "Verified corporate documentation and software update CDN"
+    },
+    "104.18.26.120": {
+      "provider": "Cloudflare Edge CDN",
+      "asn": "AS13335",
+      "reason": "Verified SaaS proxy edge"
+    }
+  },
+  "indicators": {
+    "151.101.1.69": {
+      "type": "ip",
+      "vt_detections": 1,
+      "vt_total": 72,
+      "abuseipdb_confidence": 8,
+      "otx_pulses": 1,
+      "stale_single_feed_hit": true,
+      "malware_family": null,
+      "campaign_id": null,
+      "mitre_attack": [],
+      "notes": "Single stale community blocklist entry from 190 days ago; verified Fastly CDN."
+    },
+    "login-microsoft-sec.support": {
+      "type": "domain",
+      "vt_detections": 29,
+      "vt_total": 72,
+      "abuseipdb_confidence": 0,
+      "otx_pulses": 14,
+      "domain_age_days": 4,
+      "malware_family": "ShadowDrop Phishing Kit",
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "mitre_attack": [
+        "T1566.002",
+        "T1071.001"
+      ],
+      "notes": "Freshly registered credential-harvesting and stage-1 loader domain."
+    },
+    "185.220.101.44": {
+      "type": "ip",
+      "vt_detections": 48,
+      "vt_total": 72,
+      "abuseipdb_confidence": 96,
+      "otx_pulses": 31,
+      "malware_family": "LummaC2 Beacon",
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "mitre_attack": [
+        "T1071.001",
+        "T1041"
+      ],
+      "notes": "Active HTTPS C2 server receiving exfiltrated session tokens."
+    },
+    "9b74c9897bac770ffc029102a200c5de": {
+      "type": "hash",
+      "vt_detections": 54,
+      "vt_total": 72,
+      "abuseipdb_confidence": 0,
+      "otx_pulses": 22,
+      "malware_family": "ShadowDrop Loader",
+      "campaign_id": "CMP-2026-SHADOWDROP",
+      "mitre_attack": [
+        "T1059.001",
+        "T1105"
+      ],
+      "c2_callback_ip": "185.220.101.44",
+      "notes": "PowerShell-invoking dropper svchost_updater.exe observed beaconing to 185.220.101.44."
+    }
+  }
+}
