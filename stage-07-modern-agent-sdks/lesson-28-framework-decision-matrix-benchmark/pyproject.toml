@@ -1,0 +1,19 @@
+[project]
+name = "framework-decision-matrix"
+version = "0.1.0"
+description = "Stage 7 Lesson 28: Live 4-Stack Benchmark (Pure Python vs LangGraph vs OpenAI Agents SDK vs CrewAI) & Architecture Decision Matrix"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.28.0",
+    "pydantic>=2.10.0",
+    "langgraph>=0.3.0",
+    "openai-agents>=0.0.15",
+    "crewai>=0.114.0",
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]

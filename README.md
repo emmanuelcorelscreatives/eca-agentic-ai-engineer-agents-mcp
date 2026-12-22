@@ -112,11 +112,11 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **Lesson 23 — Stateful Agent Graphs with LangGraph: Nodes, Conditional Edges, State Reducers & Checkpointing:** [`stage-06-multi-agent-orchestration/lesson-23/`](stage-06-multi-agent-orchestration/lesson-23/)
 - **Lesson 24 — Multi-Agent MCP Architecture: Shared & Scoped MCP Servers (Stage 6 Finale):** [`stage-06-multi-agent-orchestration/lesson-24/`](stage-06-multi-agent-orchestration/lesson-24/)
 
-### Stage 7: Modern Agent SDKs & Architecture Selection (Lessons 25–28) — 🔜 Rolling out
+### Stage 7: Modern Agent SDKs & Architecture Selection (Lessons 25–28) — ✅ Complete
 - **[L25](stage-07-modern-agent-sdks/lesson-25/):** OpenAI Agents SDK: Handoffs, Guardrails, Sessions & Native MCP Integration — ✅ Available
 - **[L26](stage-07-modern-agent-sdks/lesson-26-anthropic-claude-agent-patterns/):** Anthropic / Claude Agent Patterns: Tool Use, Subagent Delegation & Computer-Use Workflows — ✅ Available
 - **[L27](stage-07-modern-agent-sdks/lesson-27-crewai-role-based-pipelines/):** Role-Based Multi-Agent Collaboration with CrewAI & Structured Task Pipelines — ✅ Available
-- **L28:** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark)
+- **[L28](stage-07-modern-agent-sdks/lesson-28-framework-decision-matrix-benchmark/):** Framework Decision Matrix: Pure Python vs. LangGraph vs. Agents SDK vs. CrewAI (Live Benchmark) — ✅ Available
 
 ### Stage 8: Browser, Document & Sandboxed Execution Agents (Lessons 29–32) — 🔜 Rolling out
 - **L29:** Headless Browser & Web-Automation Agents with Playwright + MCP

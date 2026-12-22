@@ -1,0 +1,97 @@
+{
+  "incident_id": "INC-4028",
+  "runs": 5,
+  "gateway_latency_ms": 15.0,
+  "output_parity": true,
+  "timestamp": "2026-12-22 13:03:40",
+  "results": [
+    {
+      "key": "pure_python",
+      "name": "Pure Python",
+      "runs": 5,
+      "cold_start_ms": 190.86,
+      "avg_total_ms": 55.69,
+      "overhead_ms": 10.69,
+      "peak_mem_mb": 0.39,
+      "rss_mb": 43.7,
+      "loc": 73,
+      "schema_passes": 5,
+      "sample_output": {
+        "incident_id": "INC-4028",
+        "customer_tier": "Enterprise",
+        "root_cause": "Idempotency key missing on billing webhook retry handler",
+        "refund_approved": true,
+        "refund_amount_usd": 149.0,
+        "priority": "P1",
+        "policy_check_passed": true,
+        "recommended_action": "Issue automated $149.00 credit and patch webhook idempotency"
+      }
+    },
+    {
+      "key": "langgraph",
+      "name": "LangGraph",
+      "runs": 5,
+      "cold_start_ms": 707.42,
+      "avg_total_ms": 158.83,
+      "overhead_ms": 113.83,
+      "peak_mem_mb": 2.54,
+      "rss_mb": 86.5,
+      "loc": 74,
+      "schema_passes": 5,
+      "sample_output": {
+        "incident_id": "INC-4028",
+        "customer_tier": "Enterprise",
+        "root_cause": "Idempotency key missing on billing webhook retry handler",
+        "refund_approved": true,
+        "refund_amount_usd": 149.0,
+        "priority": "P1",
+        "policy_check_passed": true,
+        "recommended_action": "Issue automated $149.00 credit and patch webhook idempotency"
+      }
+    },
+    {
+      "key": "openai_agents_sdk",
+      "name": "OpenAI Agents SDK",
+      "runs": 5,
+      "cold_start_ms": 1044.25,
+      "avg_total_ms": 359.94,
+      "overhead_ms": 314.94,
+      "peak_mem_mb": 16.65,
+      "rss_mb": 127.4,
+      "loc": 58,
+      "schema_passes": 5,
+      "sample_output": {
+        "incident_id": "INC-4028",
+        "customer_tier": "Enterprise",
+        "root_cause": "Idempotency key missing on billing webhook retry handler",
+        "refund_approved": true,
+        "refund_amount_usd": 149.0,
+        "priority": "P1",
+        "policy_check_passed": true,
+        "recommended_action": "Issue automated $149.00 credit and patch webhook idempotency"
+      }
+    },
+    {
+      "key": "crewai",
+      "name": "CrewAI",
+      "runs": 5,
+      "cold_start_ms": 1177.71,
+      "avg_total_ms": 922.49,
+      "overhead_ms": 877.49,
+      "peak_mem_mb": 35.17,
+      "rss_mb": 225.6,
+      "loc": 67,
+      "schema_passes": 5,
+      "sample_output": {
+        "incident_id": "INC-4028",
+        "customer_tier": "Enterprise",
+        "root_cause": "Idempotency key missing on billing webhook retry handler",
+        "refund_approved": true,
+        "refund_amount_usd": 149.0,
+        "priority": "P1",
+        "policy_check_passed": true,
+        "recommended_action": "Issue automated $149.00 credit and patch webhook idempotency"
+      }
+    }
+  ]
+}
