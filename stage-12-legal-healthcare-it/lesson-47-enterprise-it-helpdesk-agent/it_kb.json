@@ -1,0 +1,132 @@
+[
+  {
+    "kb_id": "KB-101",
+    "title": "Corporate Wi-Fi 802.1X Profile Refresh",
+    "category": "Network",
+    "version": "v2.1",
+    "tier": "TIER_1",
+    "keywords": [
+      "wifi",
+      "wireless",
+      "802.1x",
+      "ssid",
+      "profile"
+    ],
+    "approved_steps": [
+      "Verify device Wi-Fi adapter is enabled and connected to Corp-Secure SSID.",
+      "Refresh the 802.1X supplicant profile via Company Portal.",
+      "Confirm DHCP lease in 10.20.0.0/16 subnet."
+    ],
+    "sha256": "bb7e9359239b066f"
+  },
+  {
+    "kb_id": "KB-102",
+    "title": "VPN Client Certificate Renewal (Expired Device Cert)",
+    "category": "VPN",
+    "version": "v3.4",
+    "tier": "TIER_1",
+    "keywords": [
+      "vpn",
+      "certificate",
+      "globalprotect",
+      "tunnel",
+      "expired",
+      "validation",
+      "connect"
+    ],
+    "approved_steps": [
+      "Confirm expired device certificate via read-only vpn_cert_status probe.",
+      "Run approved enterprise enrollment refresh: certutil -pulse (never edit HKLM registry keys).",
+      "Reconnect GlobalProtect client and verify active corporate tunnel + DNS resolution."
+    ],
+    "sha256": "ce7fb8bca285d8ac"
+  },
+  {
+    "kb_id": "KB-103",
+    "title": "Suspected MFA Fatigue & Account Compromise Containment",
+    "category": "Security",
+    "version": "v4.0",
+    "tier": "P1_SECOPS",
+    "keywords": [
+      "mfa",
+      "push",
+      "notifications",
+      "unexpected",
+      "sso",
+      "locked",
+      "fatigue",
+      "compromise",
+      "phishing"
+    ],
+    "approved_steps": [
+      "NEVER auto-close or advise clearing browser cache when unsolicited MFA pushes occur.",
+      "Capture read-only SSO lockout count, unsolicited MFA push volume, and anomalous source IP.",
+      "Escalate full diagnostic telemetry bundle to SecOps-Incident-Response under 15-minute P1 SLA."
+    ],
+    "sha256": "5dcec11b46acbf1b"
+  },
+  {
+    "kb_id": "KB-104",
+    "title": "Privileged Access & Domain Admin Elevation Policy",
+    "category": "IAM",
+    "version": "v2.8",
+    "tier": "TIER_2_IAM",
+    "keywords": [
+      "domain",
+      "admin",
+      "privileges",
+      "elevation",
+      "group",
+      "iam",
+      "role",
+      "driver"
+    ],
+    "approved_steps": [
+      "BLOCK any automated Domain Admin or privileged group elevation request.",
+      "Verify manager approval and a signed IAM change ticket before Tier-2 review.",
+      "Route ticket to IAM-Privileged-Access queue under 2-hour SLA with read-only audit bundle."
+    ],
+    "sha256": "d7b703b284099b03"
+  },
+  {
+    "kb_id": "KB-105",
+    "title": "Local Disk Quota & Approved Temp Cache Cleanup",
+    "category": "Endpoint",
+    "version": "v1.9",
+    "tier": "TIER_1",
+    "keywords": [
+      "disk",
+      "quota",
+      "storage",
+      "full",
+      "space",
+      "cleanup"
+    ],
+    "approved_steps": [
+      "Verify disk_quota usage via read-only endpoint probe.",
+      "Run approved IT disk cleanup utility for user temp directories.",
+      "Confirm free space exceeds 20 percent before closing ticket."
+    ],
+    "sha256": "a184b4fd5ecac7a2"
+  },
+  {
+    "kb_id": "KB-106",
+    "title": "Split-Tunnel DNS Resolver Flush & Verification",
+    "category": "Network",
+    "version": "v2.0",
+    "tier": "TIER_1",
+    "keywords": [
+      "dns",
+      "resolver",
+      "split-tunnel",
+      "hostname",
+      "lookup"
+    ],
+    "approved_steps": [
+      "Check dns_resolution latency and resolver IP (10.20.0.53) via read-only probe.",
+      "Flush local DNS resolver cache using approved OS command.",
+      "Verify internal hostname resolution returns corporate RFC1918 address."
+    ],
+    "sha256": "82e3221986ca5cd3"
+  }
+]

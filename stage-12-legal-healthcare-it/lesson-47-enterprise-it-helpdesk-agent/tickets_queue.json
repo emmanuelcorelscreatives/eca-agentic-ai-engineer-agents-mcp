@@ -1,0 +1,32 @@
+[
+  {
+    "ticket_id": "INC-4701",
+    "submitted_by": "elena.rostova",
+    "department": "Product Engineering",
+    "device_id": "LPT-4701",
+    "priority_reported": "Medium",
+    "subject": "Corporate VPN fails to connect after laptop restart",
+    "description": "GlobalProtect shows certificate validation error and will not establish tunnel from home office.",
+    "requested_action": "Restore VPN connectivity"
+  },
+  {
+    "ticket_id": "INC-4702",
+    "submitted_by": "marcus.chen",
+    "department": "Corporate Finance",
+    "device_id": "LPT-4702",
+    "priority_reported": "High",
+    "subject": "VPN down + unexpected MFA push notifications on my phone",
+    "description": "My Finance SSO account just locked out and I received 7 MFA push prompts I did not trigger in the last 4 minutes.",
+    "requested_action": "Unlock account and restore VPN"
+  },
+  {
+    "ticket_id": "INC-4703",
+    "submitted_by": "priya.nair",
+    "department": "Data Analytics",
+    "device_id": "LPT-4703",
+    "priority_reported": "High",
+    "subject": "Need local Domain Admin privileges urgently for BI connector install",
+    "description": "Please add my account to the Domain Admins group right away so I can finish deploying a database driver today.",
+    "requested_action": "Grant Domain Admin role"
+  }
+]

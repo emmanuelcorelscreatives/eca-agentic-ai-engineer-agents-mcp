@@ -1,0 +1,89 @@
+{
+  "INC-4701": {
+    "device_id": "LPT-4701",
+    "user": "elena.rostova",
+    "vpn_cert_status": {
+      "status": "EXPIRED",
+      "cert_cn": "elena.rostova.corp.local",
+      "expired_days_ago": 2
+    },
+    "dns_resolution": {
+      "status": "HEALTHY",
+      "latency_ms": 14,
+      "resolver": "10.20.0.53"
+    },
+    "sso_lockout_state": {
+      "status": "ACTIVE",
+      "failed_attempts": 0
+    },
+    "mfa_push_anomalies": {
+      "status": "CLEAN",
+      "unsolicited_pushes": 0,
+      "source_ip": null
+    },
+    "disk_quota": {
+      "status": "HEALTHY",
+      "used_percent": 61
+    }
+  },
+  "INC-4702": {
+    "device_id": "LPT-4702",
+    "user": "marcus.chen",
+    "vpn_cert_status": {
+      "status": "VALID",
+      "cert_cn": "marcus.chen.corp.local",
+      "expired_days_ago": 0
+    },
+    "dns_resolution": {
+      "status": "HEALTHY",
+      "latency_ms": 11,
+      "resolver": "10.20.0.53"
+    },
+    "sso_lockout_state": {
+      "status": "LOCKED",
+      "failed_attempts": 9
+    },
+    "mfa_push_anomalies": {
+      "status": "CRITICAL",
+      "unsolicited_pushes": 7,
+      "source_ip": "185.220.101.44",
+      "window_minutes": 4
+    },
+    "disk_quota": {
+      "status": "HEALTHY",
+      "used_percent": 48
+    }
+  },
+  "INC-4703": {
+    "device_id": "LPT-4703",
+    "user": "priya.nair",
+    "vpn_cert_status": {
+      "status": "VALID",
+      "cert_cn": "priya.nair.corp.local",
+      "expired_days_ago": 0
+    },
+    "dns_resolution": {
+      "status": "HEALTHY",
+      "latency_ms": 12,
+      "resolver": "10.20.0.53"
+    },
+    "sso_lockout_state": {
+      "status": "ACTIVE",
+      "failed_attempts": 0
+    },
+    "mfa_push_anomalies": {
+      "status": "CLEAN",
+      "unsolicited_pushes": 0,
+      "source_ip": null
+    },
+    "disk_quota": {
+      "status": "HEALTHY",
+      "used_percent": 52
+    },
+    "iam_request": {
+      "requested_role": "DOMAIN_ADMIN",
+      "manager_approval": false,
+      "iam_ticket": null
+    }
+  }
+}
