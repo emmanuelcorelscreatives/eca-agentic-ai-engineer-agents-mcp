@@ -197,3 +197,6 @@ Every lesson folder has a `README.md` describing its files and the commands cove
 © Emmanuel Corels Academy · [www.emmanuelcorels.com](https://www.emmanuelcorels.com)
 
 - **Lesson 39 — SIEM & Firewall Log Alert Investigation MCP Server + Incident Timeline Correlation Agent (LogChronicle):** [`stage-10-cybersecurity-soc-agents/lesson-39-siem-firewall-log-timeline-agent/`](stage-10-cybersecurity-soc-agents/lesson-39-siem-firewall-log-timeline-agent/) — ✅ Available
+- [Lesson 48: TalentGate — HR Recruiting & Technical Resume-Screening MCP Agent (Port 8048)](stage-12-legal-healthcare-it/lesson-48-talentgate-hr-recruiting-agent/)
+- [Stage 12 Mini-Challenge — Unified Enterprise Trust & HITL Gate](stage-12-legal-healthcare-it/stage-12-mini-challenge/)
+- [Stage 12 Cheat Sheet (1-Page PDF)](stage-12-legal-healthcare-it/stage-12-cheatsheet.pdf)
