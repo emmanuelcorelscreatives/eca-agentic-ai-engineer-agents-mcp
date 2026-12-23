@@ -63,7 +63,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ## Course Roadmap (15 Stages · 60 Lessons)
 
-**Lessons 1–20 (Stages 1–5) are available now. Lessons 21–60 are rolling out serially** as each lesson is released.
+**All 15 Stages (Lessons 1–60) are 100% complete and available now!** Every lesson includes runnable Python/MCP code, automated `pytest` verification suites, stage mini-challenges, and 1-page PDF cheat sheets.
 
 ### Stage 1: Foundations & Clean From-Scratch Lab Setup — `stage-01-foundations/`
 | Lesson | Title | Status |
@@ -124,7 +124,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - ✅ **L31:** [Safe Code-Execution Sandboxing: Running Agent-Generated Code in Ephemeral Docker Containers](./stage-08-browser-document-sandbox-agents/lesson-31-safe-code-execution-sandboxing/)
 - ✅ **L32:** [Event-Driven & Scheduled Agents: Webhooks, Cron Triggers & Long-Running Background Workers](./stage-08-browser-document-sandbox-agents/lesson-32-event-driven-scheduled-agents/) — *(Stage 8 Finale)*
 
-### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — 🔄 Rolling out (L33 Live)
+### Stage 9: Industry Track 1 — Software Engineering, Coding & DevOps/SRE Agents (Lessons 33–36) — ✅ Complete
 - ✅ **L33:** [Autonomous Terminal Coding Agent: Codebase Search, Patch Diffs & Test-Driven Self-Repair](./stage-09-swe-devops-agents/lesson-33-autonomous-coding-agent/)
 - **Lesson 34:** [Automated Pull-Request Code Reviewer & Security Static-Analysis Agent with MCP (SentinelPR)](stage-09-swe-devops-agents/lesson-34-pr-reviewer-security-agent/)
 - **L34:** Automated Pull-Request Code Reviewer & Security Static-Analysis Agent (Git + MCP)
@@ -146,7 +146,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - ✅ **L44:** [Financial & Market Research Analyst Agent: Multi-Source Synthesis with Verifiable Citations (MarketBrief)](./stage-11-data-analytics-bi-finance-agents/lesson-44-financial-market-research-analyst-agent/)
 - 🏆 **Stage 11 Mini-Challenge & 1-Page Cheat Sheet:** [stage-11-mini-challenge](./stage-11-data-analytics-bi-finance-agents/stage-11-mini-challenge/) · [stage-11-cheatsheet.pdf](./stage-11-data-analytics-bi-finance-agents/stage-11-cheatsheet.pdf)
 
-### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — 🚧 In Progress
+### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — ✅ Complete
 - ✅ **L45 — ClauseGuard: Contract & Policy Compliance Review MCP Agent:** [lesson-45-contract-compliance-agent](./stage-12-legal-healthcare-it/lesson-45-contract-compliance-agent/)
 - **L45:** Contract & Policy Compliance Review Agent: Clause Extraction, Risk Scoring & Redline Notes
 - ✅ **L46:** [Privacy-First Healthcare Intake & Clinical Note Summarization Agent — Strict PII/PHI Redaction (MediVault)](./stage-12-legal-healthcare-it/lesson-46-healthcare-phi-redaction-agent/)
@@ -154,7 +154,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **L47:** Enterprise IT Helpdesk & Ticketing Agent: KB Grounding, Diagnostics & Escalation Routing
 - **L48:** HR Recruiting & Technical Resume-Screening Assistant with Bias-Control Rubrics & HITL
 
-### Stage 13: Industry Track 5 — Customer Support, E-Commerce, Sales & Marketing Agents (Lessons 49–52) — 🚧 In Progress
+### Stage 13: Industry Track 5 — Customer Support, E-Commerce, Sales & Marketing Agents (Lessons 49–52) — ✅ Complete
 - ✅ **L49:** [SupportShield — Omnichannel Customer Support & Refund/RMA Policy MCP Agent (Port 8049)](./stage-13-support-ecommerce-sales-marketing/lesson-49-supportshield-customer-support-agent/)
 - ✅ **L50:** [CartPilot — E-Commerce Catalog, Inventory & Dynamic Order-Fulfillment MCP Agent (Port 8050)](./stage-13-support-ecommerce-sales-marketing/lesson-50-cartpilot-ecommerce-fulfillment-agent/)
 | 51 | `DealPulse` — B2B Sales Pipeline, CRM Lead Qualification & Proposal-Approval MCP Agent | [`lesson-51-sales-pipeline-dealpulse`](./stage-13-support-ecommerce-sales-marketing/lesson-51-sales-pipeline-dealpulse/) |
@@ -167,11 +167,12 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **L55:** Evaluating Agents Like a Pro: Deterministic Tool-Call Suites & LLM-as-a-Judge Regression Evals
 - **L56:** Production Observability & Cost Engineering: Structured Tracing, Latency & Hybrid Local/Cloud Routing
 
-### Stage 15: Production Deployment & Flagship Multi-MCP Capstone (Lessons 57–60) — 🔜 Rolling out
-- **L57:** Building a Production Agent Backend: FastAPI, Async Streaming (SSE), Auth & Session Persistence
-- **L58:** Containerizing the Full Stack: Docker Compose with Multi-MCP Servers, Vector DB & Worker Queue
-- **L59:** Flagship Capstone Part 1 — Architecting & Building a Multi-Agent Enterprise Operations Platform
-- **L60:** Flagship Capstone Part 2 — End-to-End Security Audit, Automated Eval Gate & Production Launch
+### Stage 15: Production Deployment & Flagship Multi-MCP Capstone (Lessons 57–60) — ✅ Complete
+- ✅ **[L57 — StreamCore](stage-15-production-deployment-capstone/lesson-57-production-agent-backend-fastapi-sse-auth-streamcore/):** Building a Production Agent Backend: FastAPI, Async Streaming (SSE), Auth & Session Persistence (Port `8057`)
+- ✅ **[L58 — ComposeStack](stage-15-production-deployment-capstone/lesson-58-composestack-docker-compose/):** Containerizing the Full Stack: Docker Compose with Multi-MCP Servers, Vector DB & Worker Queue (Port `8058`)
+- ✅ **[L59 — OpsMesh](stage-15-production-deployment-capstone/lesson-59-opsmesh-enterprise-platform/):** Flagship Capstone Part 1 — Architecting & Building a Multi-Agent Enterprise Operations Platform (Port `8059`)
+- ✅ **[L60 — OpsMesh LaunchGate](stage-15-production-deployment-capstone/lesson-60-opsmesh-security-eval-launch/):** Flagship Capstone Part 2 — End-to-End Security Audit, Automated Eval Gate & Production Launch (Port `8060`)
+- ✅ **Stage 15 Finale Deliverables:** [`stage-15-challenge/`](stage-15-production-deployment-capstone/stage-15-challenge/) (starter `challenge/` + verified `solution/`) & [`stage-15-production-deployment-cheat-sheet.pdf`](stage-15-production-deployment-capstone/stage-15-production-deployment-cheat-sheet.pdf)
 
 ---
 
@@ -215,3 +216,7 @@ Every lesson folder has a `README.md` describing its files and the commands cove
 
 ## Stage 15 — Production Deployment & Capstone
 - **Lesson 57 — StreamCore** (`stage-15-production-deployment-capstone/lesson-57-production-agent-backend-fastapi-sse-auth-streamcore/`, port `8057`): Building a Production Agent Backend — FastAPI, Async Streaming (SSE), HMAC-SHA256 Tenant Auth, Per-Tenant Token-Bucket Rate Limiting & SQLite WAL Session Persistence (`issue_tenant_token`, `create_or_resume_session`, `stream_agent_turn` with `X-Accel-Buffering: no` & `Last-Event-ID` reconnect replay, `audit_session_checkpoint` with tamper-evident SHA-256 restart-survival receipts, Live FastAPI SSE Workbench & 12/12 pytest suite).
+- **Lesson 58 — ComposeStack** (`stage-15-production-deployment-capstone/lesson-58-composestack-docker-compose/`, port `8058`): Containerizing the Full Stack with Docker Compose — 5-Service Topology (Multi-MCP Servers, Vector DB, Redis Worker Queue & FastAPI Gateway), `depends_on: condition: service_healthy` Boot Ordering, Non-Root Least-Privilege Containers, Named Volume Persistence & Automated Pytest Suite.
+- **Lesson 59 — OpsMesh** (`stage-15-production-deployment-capstone/lesson-59-opsmesh-enterprise-platform/`, port `8059`): Flagship Capstone Part 1 — Multi-Agent Enterprise Operations Platform with Scoped Specialist Agents (Triage, Diagnostics, Remediation & Comms), Multi-MCP Server Mesh, Approval Gates, Live Command Center GUI & Automated Pytest Suite.
+- **Lesson 60 — OpsMesh LaunchGate** (`stage-15-production-deployment-capstone/lesson-60-opsmesh-security-eval-launch/`, port `8060`): Flagship Capstone Part 2 (Final Core Lesson #60/60) — End-to-End 3-Gate Production Launch Pipeline (Gate 1: 6 Red-Team Security Probes + SHA-256 MCP Schema Pin; Gate 2: 10 Golden Eval Benchmarks enforcing >=95% Accuracy & <=1,500ms p95; Gate 3: 10%/50%/100% Canary Rollout with 180ms Auto-Rollback & Signed 64-char SHA-256 Release Certificate), FastMCP Server, Live Launch Control Center GUI & 16/16 Pytest Suite.
+- **Stage 15 Finale Deliverables**: `stage-15-production-deployment-capstone/stage-15-production-deployment-cheat-sheet.pdf` (1-Page Stage 15 Cheat Sheet) and `stage-15-production-deployment-capstone/stage-15-challenge/` (starter `challenge/` + verified `solution/`).
