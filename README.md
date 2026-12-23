@@ -149,7 +149,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 ### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — 🚧 In Progress
 - ✅ **L45 — ClauseGuard: Contract & Policy Compliance Review MCP Agent:** [lesson-45-contract-compliance-agent](./stage-12-legal-healthcare-it/lesson-45-contract-compliance-agent/)
 - **L45:** Contract & Policy Compliance Review Agent: Clause Extraction, Risk Scoring & Redline Notes
-- **L46:** Privacy-First Healthcare Intake & Clinical Note Summarization Agent (Strict PII Redaction)
+- ✅ **L46:** [Privacy-First Healthcare Intake & Clinical Note Summarization Agent — Strict PII/PHI Redaction (MediVault)](./stage-12-legal-healthcare-it/lesson-46-healthcare-phi-redaction-agent/)
 - **L47:** Enterprise IT Helpdesk & Ticketing Agent: KB Grounding, Diagnostics & Escalation Routing
 - **L48:** HR Recruiting & Technical Resume-Screening Assistant with Bias-Control Rubrics & HITL
 

@@ -1,0 +1,30 @@
+CLINICAL INTAKE NOTE — URGENT CARE TRIAGE (SYNTHETIC TEST RECORD)
+Patient Name: Elena Morales
+Date of Birth: 04/19/1984
+SSN: 900-42-7819
+Medical Record Number: MRN-482910
+Phone: (555) 239-4810
+Email: elena.morales.test@example.org
+Home Address: 742 Cedarbrook Lane, Apt 4B, Austin, TX 78704
+Insurance Policy ID: BCBS-TX-9948120
+
+CHIEF COMPLAINT & HISTORY:
+Patient presents with 2 days of worsening right-sided flank pain, chills, and fever up to 101.8 F. Reports dysuria and urinary frequency starting 3 days ago. Denies chest pain, shortness of breath, or vomiting.
+
+ALLERGIES:
+Penicillin — Anaphylaxis (severe airway swelling; strictly avoid all beta-lactams)
+
+CURRENT MEDICATIONS:
+- Metformin 500mg PO twice daily
+- Lisinopril 10mg PO once daily
+
+VITALS & OBJECTIVE EXAM:
+- Blood Pressure: 128/82 mmHg
+- Heart Rate: 96 bpm
+- Temperature: 101.8 F
+- SpO2: 98% on room air
+- Physical Exam: Alert, oriented x3; marked right costovertebral angle (CVA) tenderness; abdomen soft, non-distended.
+- Point-of-Care Urinalysis: Leukocyte esterase positive, nitrites positive, trace hematuria.
+
+PRELIMINARY CLINICAL NOTES:
+High suspicion for acute uncomplicated right-sided pyelonephritis. Hold beta-lactams due to documented Penicillin anaphylaxis. Recommend urine culture prior to starting clinician-approved non-beta-lactam antimicrobial therapy, oral hydration, acetaminophen for fever, and 48-hour follow-up with renal panel.
