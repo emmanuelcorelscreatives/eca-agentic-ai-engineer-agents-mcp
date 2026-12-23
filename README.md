@@ -156,7 +156,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ### Stage 13: Industry Track 5 — Customer Support, E-Commerce, Sales & Marketing Agents (Lessons 49–52) — 🚧 In Progress
 - ✅ **L49:** [SupportShield — Omnichannel Customer Support & Refund/RMA Policy MCP Agent (Port 8049)](./stage-13-support-ecommerce-sales-marketing/lesson-49-supportshield-customer-support-agent/)
-- **L50:** E-Commerce Catalog, Pricing & Competitor-Monitoring Agent (Playwright + Structured Reports)
+- ✅ **L50:** [CartPilot — E-Commerce Catalog, Inventory & Dynamic Order-Fulfillment MCP Agent (Port 8050)](./stage-13-support-ecommerce-sales-marketing/lesson-50-cartpilot-ecommerce-fulfillment-agent/)
 - **L51:** B2B Sales Research, Lead-Enrichment & Personalized Outreach Drafter (Human-Approved Sends)
 - **L52:** Content & Marketing Research Pipeline: Multi-Agent Brief, Fact-Check & Editorial QA System
 
