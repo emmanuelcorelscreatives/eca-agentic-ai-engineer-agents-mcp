@@ -1,0 +1,15 @@
+[project]
+name = "queryvault-mcp"
+version = "1.0.0"
+description = "QueryVault: Safe Text-to-SQL & BI Analytics MCP Agent (Read-Only Database MCP + Chart Generation)"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.2.0,<2",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
