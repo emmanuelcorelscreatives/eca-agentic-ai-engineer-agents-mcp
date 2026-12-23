@@ -201,3 +201,6 @@ Every lesson folder has a `README.md` describing its files and the commands cove
 - [Lesson 48: TalentGate — HR Recruiting & Technical Resume-Screening MCP Agent (Port 8048)](stage-12-legal-healthcare-it/lesson-48-talentgate-hr-recruiting-agent/)
 - [Stage 12 Mini-Challenge — Unified Enterprise Trust & HITL Gate](stage-12-legal-healthcare-it/stage-12-mini-challenge/)
 - [Stage 12 Cheat Sheet (1-Page PDF)](stage-12-legal-healthcare-it/stage-12-cheatsheet.pdf)
+
+- **Lesson 52 (Stage 13 Finale) — CampaignPulse** (`stage-13-support-ecommerce-sales-marketing/lesson-52-marketing-campaign-campaignpulse/`, port `8052`): Multi-Channel Marketing Campaign, Attribution & Brand-Compliance MCP Agent (GDPR/CAN-SPAM Consent Gate, Brand Legal Red-Pen Desk, Ad Budget Circuit Breaker, Dual-Key `CMO-APPROVE-*` Switch, Idempotency & SHA-256 receipts).
+- **Stage 13 Finale Deliverables**: `stage-13-support-ecommerce-sales-marketing/stage-13-cheat-sheet.pdf` (1-Page Stage 13 Cheat Sheet) and `stage-13-support-ecommerce-sales-marketing/stage-13-mini-challenge/` (starter `challenge/` + verified `solution/`).
