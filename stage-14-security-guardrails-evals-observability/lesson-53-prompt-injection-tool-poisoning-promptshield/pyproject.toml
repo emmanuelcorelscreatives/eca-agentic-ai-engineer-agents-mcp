@@ -1,0 +1,5 @@
+[project]
+name = "eca-lesson-53-promptshield"
+version = "1.0.0"
+description = "Lesson 53: PromptShield — Prompt Injection & MCP Tool Poisoning Defense"
+requires-python = ">=3.11"

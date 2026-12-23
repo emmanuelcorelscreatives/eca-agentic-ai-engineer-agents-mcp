@@ -204,3 +204,6 @@ Every lesson folder has a `README.md` describing its files and the commands cove
 
 - **Lesson 52 (Stage 13 Finale) — CampaignPulse** (`stage-13-support-ecommerce-sales-marketing/lesson-52-marketing-campaign-campaignpulse/`, port `8052`): Multi-Channel Marketing Campaign, Attribution & Brand-Compliance MCP Agent (GDPR/CAN-SPAM Consent Gate, Brand Legal Red-Pen Desk, Ad Budget Circuit Breaker, Dual-Key `CMO-APPROVE-*` Switch, Idempotency & SHA-256 receipts).
 - **Stage 13 Finale Deliverables**: `stage-13-support-ecommerce-sales-marketing/stage-13-cheat-sheet.pdf` (1-Page Stage 13 Cheat Sheet) and `stage-13-support-ecommerce-sales-marketing/stage-13-mini-challenge/` (starter `challenge/` + verified `solution/`).
+
+## Stage 14 — Security Guardrails, Evals & Observability
+- **Lesson 53 — PromptShield** (`stage-14-security-guardrails-evals-observability/lesson-53-prompt-injection-tool-poisoning-promptshield/`, port `8053`): Defending Against Prompt Injection, Indirect Injection & MCP Tool Poisoning Attacks (Diplomatic Mailroom X-Ray `inspect_and_quarantine_input`, SHA-256 Tool Vault `verify_mcp_tool_manifest`, Secret DLP & Egress Allowlist `evaluate_egress_and_secret_dlp`, Dual-Key `SEC-APPROVE-*` Gate `authorize_and_execute_action`, idempotency & SHA-256 audit receipts).
