@@ -1,0 +1,13 @@
+[project]
+name = "lesson-55-evalforge"
+version = "1.0.0"
+description = "Stage 14, Lesson 55 — EvalForge: Deterministic Tool-Call Suites & LLM-as-a-Judge Regression Evals (Port 8055)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastmcp>=2.0.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.32.0",
+  "pydantic>=2.9.0",
+  "pytest>=8.0.0",
+  "httpx>=0.27.0",
+]
