@@ -191,18 +191,18 @@ function renderCatalog(cat) {
   el.innerHTML = Object.entries(cat).map(([sku, info]) => {
     const wh = info.warehouses;
     const tot = wh["WH-EAST"] + wh["WH-WEST"] + wh["WH-CENTRAL"];
-    return "<div class=\"inv-box\"><div class=\"sku\">" + sku + (info.hazmat ? " · HAZMAT" : "") + "</div>" +
-      "<div class=\"nm\">" + info.name + " ($" + info.unit_price + ")</div>" +
-      "<div class=\"bins\">E:" + wh["WH-EAST"] + " | C:" + wh["WH-CENTRAL"] + " | W:" + wh["WH-WEST"] + " (Tot " + tot + ")</div></div>";
+    return "<div class='inv-box'><div class='sku'>" + sku + (info.hazmat ? " · HAZMAT" : "") + "</div>" +
+      "<div class='nm'>" + info.name + " ($" + info.unit_price + ")</div>" +
+      "<div class='bins'>E:" + wh["WH-EAST"] + " | C:" + wh["WH-CENTRAL"] + " | W:" + wh["WH-WEST"] + " (Tot " + tot + ")</div></div>";
   }).join("");
 }
 function renderAudit(log) {
   const tb = document.getElementById("audit-body");
-  if (!log.length) { tb.innerHTML = "<tr><td colspan=\"6\" style=\"color:#64748b;\">No orders committed yet.</td></tr>"; return; }
+  if (!log.length) { tb.innerHTML = "<tr><td colspan='6' style='color:#64748b;'>No orders committed yet.</td></tr>"; return; }
   tb.innerHTML = log.map(r =>
     "<tr><td>" + r.order_id + "</td><td>" + r.idempotency_key + "</td><td>" + r.parcel_count +
     (r.split_shipment ? " (SPLIT)" : "") + "</td><td>" + (r.hitl_verified ? r.ops_approval_token : "AUTO") +
-    "</td><td>$" + r.grand_total.toFixed(2) + "</td><td class=\"hash\">" + r.sha256_receipt + "</td></tr>"
+    "</td><td>$" + r.grand_total.toFixed(2) + "</td><td class='hash'>" + r.sha256_receipt + "</td></tr>"
   ).join("");
 }
 function renderResult(data) {
