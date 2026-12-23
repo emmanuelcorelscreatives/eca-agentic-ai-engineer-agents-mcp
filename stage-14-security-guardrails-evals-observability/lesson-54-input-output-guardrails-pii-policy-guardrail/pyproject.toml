@@ -1,0 +1,9 @@
+[project]
+name = "eca-lesson-54-guardrail"
+version = "1.0.0"
+description = "Stage 14, Lesson 54: GuardRail — Input/Output Guardrails, PII Scrubbing, Secret Redaction & Tool-Policy Enforcement (Port 8054)"
+requires-python = ">=3.10"
+dependencies = ["fastmcp>=2.0.0", "fastapi>=0.115.0", "uvicorn>=0.30.0", "pydantic>=2.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
