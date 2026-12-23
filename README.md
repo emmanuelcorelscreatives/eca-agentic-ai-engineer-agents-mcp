@@ -141,7 +141,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 
 ### Stage 11: Industry Track 3 — Data Analytics, BI & Finance Agents (Lessons 41–44) — 🔜 Rolling out
 - ✅ **L41:** [Safe Text-to-SQL & BI Analytics Agent — Read-Only Database MCP + Chart Generation (QueryVault)](./stage-11-data-analytics-bi-finance-agents/lesson-41-safe-text-to-sql-bi-analytics-agent/)
-- **L42:** Invoice, Receipt & Financial Statement Extraction Agent (PDF → Validated Accounting Ledger)
+- ✅ **L42:** [Invoice, Receipt & Financial Statement Extraction Agent — PDF → Validated Accounting Ledger (LedgerLens)](./stage-11-data-analytics-bi-finance-agents/lesson-42-invoice-financial-pdf-extraction-agent/)
 - **L43:** Automated Expense Reconciliation & Anomaly-Detection Agent with Audit Trail
 - **L44:** Financial & Market Research Analyst Agent: Multi-Source Synthesis with Verifiable Citations
 

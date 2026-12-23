@@ -1,0 +1,66 @@
+=== 1. generate_sample_pdfs.py ===
+Generated 4 authentic sample financial PDFs in /workspace/agentic-ai-course/lesson-42/lab/samples:
+  - inv_2026_1041_cloudcore.pdf (2175 bytes)
+  - inv_2026_1042_duplicate.pdf (2180 bytes)
+  - inv_2026_1043_math_mismatch.pdf (2172 bytes)
+  - receipt_2026_881_travel.pdf (2122 bytes)
+
+=== 2. naive_invoice_extractor.py ===
+=== NAIVE INVOICE EXTRACTOR (UNVALIDATED FLOAT + NO IDEMPOTENCY) ===
+[FLOAT DRIFT CHECK] Python binary float 0.1 + 0.2 = 0.30000000000000004
+  [BLIND POST] inv_2026_1041_cloudcore.pdf        | INV-2026-1041  | $ 1998.00
+  [BLIND POST] inv_2026_1042_duplicate.pdf        | INV-2026-1041  | $ 1998.00
+  [BLIND POST] inv_2026_1043_math_mismatch.pdf    | INV-2026-1043  | $ 1342.00
+  [BLIND POST] receipt_2026_881_travel.pdf        | RCP-2026-881   | $   86.40
+--------------------------------------------------------------------------
+Naive rows booked       : 4 (expected 2 valid documents)
+Naive Accounts Payable  : $5,424.40
+True Valid Payable      : $2,084.40
+LEDGER CORRUPTION DELTA : +$3,340.00 (1 duplicate paid + $100.00 overcharge posted!)
+
+=== 3. ledgerlens_agent.py --reset --all ===
+[LEDGER RESET] Initialized clean SQLite accounting ledger (data/ledger.db).
+=== LEDGERLENS AGENT PIPELINE (4 PDFs) ===
+  [POSTED_TO_LEDGER ] inv_2026_1041_cloudcore.pdf        | sha256:db802c6b71f5 | INV-2026-1041  | $ 1998.00
+      -> Balanced 3-line double-entry journal posted (DR $1998.00 = CR $1998.00)
+  [DUPLICATE_BLOCKED] inv_2026_1042_duplicate.pdf        | sha256:21a4a7a29bf4 | INV-2026-1041  | $ 1998.00
+      -> Duplicate invoice (CloudCore Infrastructure LLC / INV-2026-1041) already posted via inv_2026_1041_cloudcore.pdf
+  [QUARANTINE_REVIEW] inv_2026_1043_math_mismatch.pdf    | sha256:3bcd44b177e2 | INV-2026-1043  | $ 1342.00
+      -> Math mismatch: computed total $1242.00 (subtotal $1150.00 + tax $92.00) != stated total $1342.00 (delta $+100.00)
+  [POSTED_TO_LEDGER ] receipt_2026_881_travel.pdf        | sha256:b2108ca80776 | RCP-2026-881   | $   86.40
+      -> Balanced 3-line double-entry journal posted (DR $86.40 = CR $86.40)
+
+=== DOUBLE-ENTRY TRIAL BALANCE REPORT ===
+  1410 Input Sales Tax Receivable       | DR $  154.40 | CR $    0.00
+  2000 Accounts Payable                 | DR $    0.00 | CR $ 2084.40
+  5100 Cloud Infrastructure Expense     | DR $ 1850.00 | CR $    0.00
+  5200 Business Travel Expense          | DR $   80.00 | CR $    0.00
+--------------------------------------------------------------------
+  TOTAL DEBITS : $2084.40   |   TOTAL CREDITS : $2084.40   |   BALANCED : True
+  POSTED: 2  |  DUPLICATES BLOCKED: 1  |  QUARANTINED: 1
+
+=== 4. pytest -v ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/agentic-ai-course/lesson-42/lab/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/agentic-ai-course/lesson-42/lab
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_ledgerlens.py::test_01_extract_real_pdf_and_sha256 PASSED     [ 12%]
+tests/test_ledgerlens.py::test_02_decimal_schema_validation_passes_valid_invoice PASSED [ 25%]
+tests/test_ledgerlens.py::test_03_valid_invoice_posts_balanced_double_entry PASSED [ 37%]
+tests/test_ledgerlens.py::test_04_duplicate_invoice_is_blocked_by_idempotency PASSED [ 50%]
+tests/test_ledgerlens.py::test_05_math_mismatch_invoice_is_quarantined PASSED [ 62%]
+tests/test_ledgerlens.py::test_06_receipt_posts_to_travel_expense PASSED [ 75%]
+tests/test_ledgerlens.py::test_07_full_batch_trial_balance_equals_2084_40 PASSED [ 87%]
+tests/test_ledgerlens.py::test_08_workbench_fastapi_endpoints_and_audit_trail PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/agentic-ai-course/lesson-42/lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 8 passed, 1 warning in 0.70s =========================
