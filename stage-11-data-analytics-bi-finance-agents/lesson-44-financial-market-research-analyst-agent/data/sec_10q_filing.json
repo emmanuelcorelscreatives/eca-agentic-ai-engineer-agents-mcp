@@ -1,0 +1,29 @@
+{
+  "authority_rank": 1,
+  "exhibit_id": "EX-01",
+  "filing_date": "2026-10-28",
+  "metrics": {
+    "enterprise_arr_m": "4920.00",
+    "free_cash_flow_m": "298.15",
+    "gaap_gross_margin_pct": "68.40",
+    "net_dollar_retention_pct": "118.50",
+    "operating_income_m": "342.84",
+    "operating_margin_pct": "24.00",
+    "prior_year_gross_margin_pct": "66.50",
+    "prior_year_q3_revenue_m": "1176.69",
+    "q3_revenue_m": "1428.50",
+    "q4_guidance_high_m": "1495.00",
+    "q4_guidance_low_m": "1465.00"
+  },
+  "period": "Q3 FY2026",
+  "risk_factors": [
+    {
+      "code": "R-04",
+      "section": "Item 1A \u2014 Risk Factors, p. 19",
+      "snippet": "Advanced GPU interconnect packaging relies on a single Taiwan foundry with current 18-week lead times."
+    }
+  ],
+  "source_type": "SEC_10Q_FILING",
+  "ticker": "APXG",
+  "title": "ApexGrid Systems Inc. (APXG) Form 10-Q \u2014 Q3 FY2026 (Audited GAAP)"
+}

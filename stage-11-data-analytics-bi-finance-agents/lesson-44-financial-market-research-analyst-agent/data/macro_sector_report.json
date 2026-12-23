@@ -1,0 +1,15 @@
+{
+  "authority_rank": 4,
+  "exhibit_id": "EX-04",
+  "metrics": {
+    "hyperscaler_ai_capex_yoy_pct": "27.50",
+    "packaging_bottleneck_risk": "HIGH",
+    "sector_median_gaap_margin_pct": "61.80",
+    "sector_median_yoy_growth_pct": "14.20"
+  },
+  "report_date": "2026-10-25",
+  "sector": "Enterprise AI Infrastructure",
+  "source_type": "MACRO_SECTOR_REPORT",
+  "summary_snippet": "Enterprise AI infrastructure peers posted 14.20% median YoY revenue growth and 61.80% GAAP gross margin amid HIGH packaging lead-time constraints.",
+  "title": "Meridian Research \u2014 Q3 2026 Cloud & AI Infrastructure Benchmark"
+}

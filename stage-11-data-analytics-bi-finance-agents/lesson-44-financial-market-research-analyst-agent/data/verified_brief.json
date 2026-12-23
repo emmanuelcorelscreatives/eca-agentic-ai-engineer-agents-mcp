@@ -1,0 +1,123 @@
+{
+  "ticker": "APXG",
+  "company": "ApexGrid Systems Inc.",
+  "period": "Q3 FY2026",
+  "headline": "ApexGrid Beats Q3 at $1,428.50M (+21.40% YoY) with 68.40% Audited GAAP Margin; Packaging Risk Tempers Q4",
+  "reconciled_metrics": {
+    "q3_revenue_m": "1428.50",
+    "yoy_revenue_growth_pct": "21.40",
+    "consensus_revenue_beat_m": "33.50",
+    "consensus_revenue_beat_pct": "2.40",
+    "gaap_gross_margin_pct": "68.40",
+    "gross_margin_yoy_bps": 190,
+    "gross_margin_vs_sector_bps": 660,
+    "growth_vs_sector_pct": "7.20",
+    "operating_margin_pct": "24.00",
+    "free_cash_flow_m": "298.15",
+    "enterprise_arr_m": "4920.00",
+    "q4_guidance_range_m": "1465.00-1495.00"
+  },
+  "claims": [
+    {
+      "claim_id": "C-01",
+      "category": "Revenue & Beat",
+      "metric": "q3_revenue_m",
+      "value": "1428.50",
+      "statement": "Q3 FY2026 GAAP revenue reached $1428.50M (+21.40% YoY), beating Street consensus ($1,395.00M) by +$33.50M (+2.40%).",
+      "citation_id": "EX-01",
+      "secondary_citations": [
+        "EX-03"
+      ],
+      "exhibit_section": "Form 10-Q \u2014 Income Statement (metrics.q3_revenue_m)",
+      "verbatim_evidence": "q3_revenue_m=1428.50; prior_year_q3_revenue_m=1176.69",
+      "exhibit_sha256": "61be51ede8125ee8"
+    },
+    {
+      "claim_id": "C-02",
+      "category": "Margin Reconciliation",
+      "metric": "gaap_gross_margin_pct",
+      "value": "68.40",
+      "statement": "Audited GAAP gross margin expanded +190 bps YoY to 68.40%; conflicting stale consensus feed figure of 71.20% [EX-03] was rejected as non-GAAP.",
+      "citation_id": "EX-01",
+      "secondary_citations": [
+        "EX-03"
+      ],
+      "exhibit_section": "Form 10-Q \u2014 Gross Margin (metrics.gaap_gross_margin_pct)",
+      "verbatim_evidence": "gaap_gross_margin_pct=68.40; prior_year_gross_margin_pct=66.50",
+      "exhibit_sha256": "61be51ede8125ee8"
+    },
+    {
+      "claim_id": "C-03",
+      "category": "Executive Guidance Quote",
+      "metric": "ceo_quote",
+      "value": "Q-CEO-01",
+      "statement": "CEO Elena Vance confirmed: \"Our enterprise AI fabric crossed 4.92 billion dollars in annual recurring revenue, though packaging lead times keep Q4 upside measured.\"",
+      "citation_id": "EX-02",
+      "secondary_citations": [],
+      "exhibit_section": "Prepared Remarks, Line 42",
+      "verbatim_evidence": "Our enterprise AI fabric crossed 4.92 billion dollars in annual recurring revenue, though packaging lead times keep Q4 upside measured.",
+      "exhibit_sha256": "34e85c3a7da6e184"
+    },
+    {
+      "claim_id": "C-04",
+      "category": "Profitability & Cash Flow",
+      "metric": "operating_margin_pct",
+      "value": "24.00",
+      "statement": "Operating margin held at 24.00% ($342.84M operating income) with $298.15M Free Cash Flow, corroborated by CFO Marcus Okafor.",
+      "citation_id": "EX-02",
+      "secondary_citations": [
+        "EX-01"
+      ],
+      "exhibit_section": "Financial Review, Line 89",
+      "verbatim_evidence": "GAAP gross margin expanded 190 basis points year-over-year to 68.40 percent on custom silicon mix, with disciplined 24.00 percent operating margin.",
+      "exhibit_sha256": "34e85c3a7da6e184"
+    },
+    {
+      "claim_id": "C-05",
+      "category": "Sector Outperformance",
+      "metric": "sector_median_yoy_growth_pct",
+      "value": "14.20",
+      "statement": "ApexGrid outperformed the Enterprise AI Infrastructure median (+14.20% YoY growth, 61.80% GAAP margin) by +7.20 percentage points in growth and +660 bps in margin.",
+      "citation_id": "EX-04",
+      "secondary_citations": [
+        "EX-01"
+      ],
+      "exhibit_section": "Meridian Q3 2026 Sector Benchmark",
+      "verbatim_evidence": "Enterprise AI infrastructure peers posted 14.20% median YoY revenue growth and 61.80% GAAP gross margin amid HIGH packaging lead-time constraints.",
+      "exhibit_sha256": "efb32c42dd0bc1d3"
+    },
+    {
+      "claim_id": "C-06",
+      "category": "Supply-Chain Risk",
+      "metric": "risk_factor_r04",
+      "value": "18-week lead times",
+      "statement": "Q4 guidance ($1465.00-1495.00M) remains tempered by Risk Factor R-04: single Taiwan foundry GPU packaging concentration with 18-week lead times.",
+      "citation_id": "EX-01",
+      "secondary_citations": [
+        "EX-04"
+      ],
+      "exhibit_section": "Item 1A \u2014 Risk Factors, p. 19",
+      "verbatim_evidence": "Advanced GPU interconnect packaging relies on a single Taiwan foundry with current 18-week lead times.",
+      "exhibit_sha256": "61be51ede8125ee8"
+    }
+  ],
+  "conflicts_disclosed": [
+    {
+      "conflict_id": "CONF-01",
+      "severity": "CRITICAL",
+      "metric": "gaap_gross_margin_pct",
+      "authoritative_exhibit": "EX-01",
+      "authoritative_value": "68.40%",
+      "conflicting_exhibit": "EX-03",
+      "conflicting_value": "71.20%",
+      "delta": "+2.80% (+280 bps)",
+      "resolution": "Use EX-01 audited GAAP 68.40%; reject EX-03 stale non-GAAP feed (71.20%)."
+    }
+  ],
+  "exhibit_hashes": {
+    "EX-01": "61be51ede8125ee8",
+    "EX-02": "34e85c3a7da6e184",
+    "EX-03": "d5a83b112079c892",
+    "EX-04": "efb32c42dd0bc1d3"
+  }
+}

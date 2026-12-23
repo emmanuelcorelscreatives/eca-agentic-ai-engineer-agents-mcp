@@ -139,11 +139,12 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - 🧩 **Stage 10 Mini-Challenge:** [End-to-End SOC Incident Chain & Rubric Gate (`challenge/` + `solution/`)](./stage-10-cybersecurity-soc-agents/stage-10-mini-challenge/)
 - 📄 **Stage 10 1-Page Cheat Sheet:** [Cybersecurity & SOC Operations Agents Reference PDF](./stage-10-cybersecurity-soc-agents/stage-10-cheatsheet.pdf)
 
-### Stage 11: Industry Track 3 — Data Analytics, BI & Finance Agents (Lessons 41–44) — 🔜 Rolling out
+### Stage 11: Industry Track 3 — Data Analytics, BI & Finance Agents (Lessons 41–44) — ✅ Complete
 - ✅ **L41:** [Safe Text-to-SQL & BI Analytics Agent — Read-Only Database MCP + Chart Generation (QueryVault)](./stage-11-data-analytics-bi-finance-agents/lesson-41-safe-text-to-sql-bi-analytics-agent/)
 - ✅ **L42:** [Invoice, Receipt & Financial Statement Extraction Agent — PDF → Validated Accounting Ledger (LedgerLens)](./stage-11-data-analytics-bi-finance-agents/lesson-42-invoice-financial-pdf-extraction-agent/)
 - ✅ **L43:** [Automated Expense Reconciliation & Anomaly-Detection Agent with Audit Trail (ReconGuard)](./stage-11-data-analytics-bi-finance-agents/lesson-43-automated-expense-reconciliation-anomaly-agent/)
-- **L44:** Financial & Market Research Analyst Agent: Multi-Source Synthesis with Verifiable Citations
+- ✅ **L44:** [Financial & Market Research Analyst Agent: Multi-Source Synthesis with Verifiable Citations (MarketBrief)](./stage-11-data-analytics-bi-finance-agents/lesson-44-financial-market-research-analyst-agent/)
+- 🏆 **Stage 11 Mini-Challenge & 1-Page Cheat Sheet:** [stage-11-mini-challenge](./stage-11-data-analytics-bi-finance-agents/stage-11-mini-challenge/) · [stage-11-cheatsheet.pdf](./stage-11-data-analytics-bi-finance-agents/stage-11-cheatsheet.pdf)
 
 ### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — 🔜 Rolling out
 - **L45:** Contract & Policy Compliance Review Agent: Clause Extraction, Risk Scoring & Redline Notes

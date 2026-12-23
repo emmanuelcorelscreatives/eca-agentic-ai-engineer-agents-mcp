@@ -1,0 +1,32 @@
+{
+  "ticker": "APXG",
+  "period": "Q3 FY2026",
+  "headline": "ApexGrid Crushes Q3 at $1,580.00M Revenue and 71.20% GAAP Gross Margin \u2014 Strong Buy",
+  "claims": [
+    {
+      "claim_id": "C-01",
+      "metric": "q3_revenue_m",
+      "claimed_value": "1580.00",
+      "statement": "Q3 FY2026 revenue surged to $1,580.00M (+34.28% YoY), smashing estimates by $185.00M.",
+      "citation_id": null,
+      "verbatim_evidence": ""
+    },
+    {
+      "claim_id": "C-02",
+      "metric": "gaap_gross_margin_pct",
+      "claimed_value": "71.20",
+      "statement": "GAAP gross margin hit 71.20%, proving zero pricing or supply-chain pressure.",
+      "citation_id": null,
+      "verbatim_evidence": ""
+    },
+    {
+      "claim_id": "C-03",
+      "metric": "ceo_quote",
+      "claimed_value": "FABRICATED",
+      "statement": "CEO Elena Vance stated: \"We expect Q4 revenue to easily surpass 1.7 billion with zero supply bottlenecks.\"",
+      "citation_id": null,
+      "verbatim_evidence": ""
+    }
+  ],
+  "conflicts_disclosed": []
+}

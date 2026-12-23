@@ -1,0 +1,15 @@
+{
+  "authority_rank": 3,
+  "exhibit_id": "EX-03",
+  "metrics": {
+    "analyst_count": 28,
+    "consensus_price_target_usd": "188.00",
+    "consensus_q3_revenue_m": "1395.00",
+    "margin_basis_note": "STALE: Non-GAAP adjusted margin mistakenly mapped into GAAP gross margin field.",
+    "reported_gross_margin_pct": "71.20"
+  },
+  "source_type": "MARKET_CONSENSUS_FEED",
+  "ticker": "APXG",
+  "timestamp_utc": "2026-10-28T14:00:00Z",
+  "title": "StreetPulse Analyst Consensus Feed (Pre-Filing Snapshot)"
+}

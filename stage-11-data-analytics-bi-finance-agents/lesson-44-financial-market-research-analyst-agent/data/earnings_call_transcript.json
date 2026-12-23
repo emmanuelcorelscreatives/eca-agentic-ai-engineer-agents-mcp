@@ -1,0 +1,22 @@
+{
+  "authority_rank": 2,
+  "call_date": "2026-10-28",
+  "exhibit_id": "EX-02",
+  "quotes": [
+    {
+      "quote_id": "Q-CEO-01",
+      "section": "Prepared Remarks, Line 42",
+      "speaker": "Elena Vance, CEO",
+      "verbatim": "Our enterprise AI fabric crossed 4.92 billion dollars in annual recurring revenue, though packaging lead times keep Q4 upside measured."
+    },
+    {
+      "quote_id": "Q-CFO-01",
+      "section": "Financial Review, Line 89",
+      "speaker": "Marcus Okafor, CFO",
+      "verbatim": "GAAP gross margin expanded 190 basis points year-over-year to 68.40 percent on custom silicon mix, with disciplined 24.00 percent operating margin."
+    }
+  ],
+  "source_type": "EARNINGS_CALL_TRANSCRIPT",
+  "ticker": "APXG",
+  "title": "ApexGrid Systems Q3 FY2026 Official Earnings Call Transcript"
+}
