@@ -161,7 +161,7 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - **L51:** B2B Sales Research, Lead-Enrichment & Personalized Outreach Drafter (Human-Approved Sends)
 - **L52:** Content & Marketing Research Pipeline: Multi-Agent Brief, Fact-Check & Editorial QA System
 
-### Stage 14: Agent Security, Guardrails, Rigorous Evals & Observability (Lessons 53–56) — 🔜 Rolling out
+### Stage 14: Agent Security, Guardrails, Rigorous Evals & Observability (Lessons 53–56) — ✅ Complete
 - **L53:** Defending Against Prompt Injection, Indirect Injection & MCP Tool Poisoning Attacks
 - **L54:** Input/Output Guardrails, PII Scrubbing, Secret Redaction & Tool-Policy Enforcement
 - **L55:** Evaluating Agents Like a Pro: Deterministic Tool-Call Suites & LLM-as-a-Judge Regression Evals
@@ -210,3 +210,5 @@ Every lesson folder has a `README.md` describing its files and the commands cove
 - **Lesson 54 — GuardRail** (`stage-14-security-guardrails-evals-observability/lesson-54-input-output-guardrails-pii-policy-guardrail/`, port `8054`): Input/Output Guardrails, PII Scrubbing, Secret Redaction & Tool-Policy Enforcement (Luhn-Verified `scrub_and_classify_input`, Fail-Closed RBAC + Refund Caps + Dual-Key `POL-APPROVE-*` `enforce_tool_policy`, Policy-Tagged `redact_output_secrets`, SHA-256 Tamper-Evident Compliance Chain `execute_guarded_tool`, idempotency & 10/10 pytest suite).
 
 - **Lesson 55 — EvalForge** (`stage-14-security-guardrails-evals-observability/lesson-55-agent-evals-llm-judge-evalforge/`, port `8055`): Evaluating Agents Like a Pro — Deterministic Tool-Call Suites & LLM-as-a-Judge Regression Evals (10-case `GOLDEN-SUPPORT-v2.1` `run_deterministic_tool_suite`, 4-Dimension Pairwise A/B Swap & Human Anchor `score_with_rubric_judge`, Fail-Closed `SHIP`/`BLOCK` `evaluate_release_gate` with signed `EVAL-*` receipts, Tamper-Evident SHA-256 CI Ledger `record_eval_run`, FastAPI Workbench & 10/10 pytest suite).
+- **Lesson 56 (Stage 14 Finale) — TraceLens** (`stage-14-security-guardrails-evals-observability/lesson-56-agent-observability-otel-tracelens/`, port `8056`): Production Agent Observability — OpenTelemetry Spans, Cost/Latency Dashboards & Incident Replay (W3C `trace_id`/`span_id` Span Tree + GenAI Semantic Conventions + PII Redaction `ingest_otel_span_tree`, Per-Model USD Pricing & P50/P95/P99 Latency with Runaway Retry, Cost Spike & SLO Breach Detection `analyze_cost_and_latency`, Step-by-Step Incident Timeline Diff vs Healthy Baseline `replay_incident_trace`, Tamper-Evident SHA-256 Hash-Chained `OBS-*` Receipts `export_slo_audit_report`, FastAPI Workbench & 12/12 pytest suite).
+- **Stage 14 Finale Deliverables**: `stage-14-security-guardrails-evals-observability/stage-14-cheat-sheet.pdf` (1-Page Stage 14 Cheat Sheet) and `stage-14-security-guardrails-evals-observability/stage-14-mini-challenge/` (starter `challenge/` + verified `solution/` combining PromptShield, GuardRail, EvalForge & TraceLens).
