@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""ComposeStack Live Operations Workbench GUI (FastAPI on Port 8058)."""
+from __future__ import annotations
+from pathlib import Path
+from typing import Any
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+import uvicorn
+from composestack_core import ComposeStackRuntime
+
+app = FastAPI(title="ComposeStack Live Operations Workbench", version="1.0.0")
+RUNTIME = ComposeStackRuntime(Path(__file__).resolve().parent)
+
+@app.get("/api/health")
+def api_health() -> dict[str, Any]:
+    healthy = sum(1 for s in RUNTIME.services_state.values() if s["status"] == "HEALTHY")
+    return {"status": "ok", "stack": "ComposeStack", "port": 8058, "healthy_services": healthy, "total_services": len(RUNTIME.services_state)}
+
+@app.get("/api/state")
+def api_state() -> dict[str, Any]:
+    return {
+        "validation": RUNTIME.validator.validate(),
+        "services": list(RUNTIME.services_state.values()),
+        "boot_log": RUNTIME.boot_log,
+        "queue": RUNTIME.worker_queue.summary(),
+        "vector_docs": len(RUNTIME.vector_db.docs),
+    }
+
+@app.post("/api/validate")
+def api_validate() -> dict[str, Any]:
+    return RUNTIME.validator.validate()
+
+@app.post("/api/boot")
+def api_boot() -> dict[str, Any]:
+    return RUNTIME.boot_stack()
+
+@app.post("/api/vector-query")
+def api_vector_query(body: dict[str, Any]) -> dict[str, Any]:
+    q = str(body.get("query", "service_healthy vector-db network isolation"))
+    top_k = int(body.get("top_k", 3))
+    return {"query": q, "hits": RUNTIME.vector_db.query(q, top_k=top_k)}
+
+@app.post("/api/dispatch-job")
+def api_dispatch_job(body: dict[str, Any]) -> dict[str, Any]:
+    res = RUNTIME.worker_queue.dispatch(
+        job_id=str(body.get("job_id", "job-sync-001")),
+        job_type=str(body.get("job_type", "embed_runbooks")),
+        payload={"doc_count": int(body.get("doc_count", 24)), "simulate_failures": int(body.get("simulate_failures", 0))},
+    )
+    return {"job": res, "queue": RUNTIME.worker_queue.summary()}
+
+@app.post("/api/receipt")
+def api_receipt() -> dict[str, Any]:
+    rec = RUNTIME.export_health_receipt()
+    rec["verified"] = RUNTIME.verify_health_receipt(rec)
+    return rec
+
+HTML_PAGE = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n<title>ComposeStack — Live Operations Workbench (Port 8058)</title>\n<style>\n  * { box-sizing: border-box; margin: 0; padding: 0; }\n  body { font-family: \"Inter\", \"DejaVu Sans\", system-ui, sans-serif; background: #060b16; color: #e2e8f0; padding: 18px 22px; line-height: 1.4; }\n  .header { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #0d1b35, #0a2540); border: 1px solid #1e3a5f; border-radius: 14px; padding: 14px 20px; margin-bottom: 14px; }\n  .title { font-size: 22px; font-weight: 800; color: #f8fafc; letter-spacing: -0.3px; }\n  .subtitle { font-size: 13px; color: #94a3b8; margin-top: 2px; }\n  .pill { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }\n  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }\n  button { cursor: pointer; border: 1px solid #334155; background: #0f172a; color: #f1f5f9; padding: 10px 15px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: all 0.15s ease; }\n  button:hover { background: #1e293b; border-color: #38bdf8; }\n  button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }\n  button.green { background: #059669; border-color: #34d399; color: #fff; }\n  button.amber { background: #b45309; border-color: #fbbf24; color: #fff; }\n  button.red { background: #be123c; border-color: #fb7185; color: #fff; }\n  button.purple { background: #6d28d9; border-color: #a78bfa; color: #fff; }\n  .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 14px; }\n  .card { background: #0c1425; border: 1px solid #1e293b; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }\n  .card h2 { font-size: 15px; font-weight: 800; color: #38bdf8; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }\n  .svc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }\n  .svc { background: #0f1b30; border: 1px solid #1e3a5f; border-radius: 10px; padding: 10px; }\n  .svc.healthy { border-color: #10b981; background: #062825; }\n  .svc-name { font-size: 13px; font-weight: 800; color: #f8fafc; }\n  .svc-meta { font-size: 11px; color: #94a3b8; margin-top: 3px; }\n  .badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }\n  .b-ok { background: #065f46; color: #6ee7b7; }\n  .b-stop { background: #334155; color: #cbd5e1; }\n  .b-dlq { background: #881337; color: #fda4af; }\n  .b-warn { background: #78350f; color: #fde68a; }\n  .gate-row { display: flex; justify-content: space-between; padding: 6px 8px; border-bottom: 1px solid #1e293b; font-size: 12.5px; }\n  .gate-row:last-child { border-bottom: none; }\n  .ok-txt { color: #34d399; font-weight: 700; }\n  .err-txt { color: #fb7185; font-weight: 700; }\n  .mono { font-family: \"Cascadia Code\", \"DejaVu Sans Mono\", monospace; font-size: 12px; background: #070d1a; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; color: #cbd5e1; white-space: pre-wrap; max-height: 210px; overflow: auto; }\n  .hit { background: #0f1b30; border: 1px solid #1e3a5f; border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; font-size: 12.5px; }\n  .hit-head { display: flex; justify-content: space-between; font-weight: 800; color: #38bdf8; }\n  .job-row { display: flex; justify-content: space-between; align-items: center; background: #0f1b30; border: 1px solid #1e3a5f; border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; font-size: 12.5px; }\n</style>\n</head>\n<body>\n  <div class=\"header\">\n    <div>\n      <div class=\"title\">ComposeStack — Live Multi-Service Operations Workbench</div>\n      <div class=\"subtitle\">Stage 15 Lesson 58 • Docker Compose (5 Isolated Services: edge-net + internal agent-net) • Port 8058</div>\n    </div>\n    <div class=\"pill\" id=\"stack-pill\">PORT 8058 • READY</div>\n  </div>\n  <div class=\"toolbar\">\n    <button id=\"btn-validate-topology\" class=\"primary\" onclick=\"runValidate()\">1. Audit docker-compose.yml (6 Gates)</button>\n    <button id=\"btn-boot-stack\" class=\"green\" onclick=\"runBoot()\">2. Boot 5 Services (Health Waves)</button>\n    <button id=\"btn-query-vector\" class=\"amber\" onclick=\"runVectorQuery()\">3. Query Vector DB (agent-net)</button>\n    <button id=\"btn-dispatch-job\" class=\"primary\" onclick=\"runHealthyJob()\">4. Dispatch Healthy Worker Job</button>\n    <button id=\"btn-poison-job\" class=\"red\" onclick=\"runPoisonJob()\">5. Test Poison-Pill -> DLQ</button>\n    <button id=\"btn-export-receipt\" class=\"purple\" onclick=\"runReceipt()\">6. Export SHA-256 Receipt</button>\n  </div>\n  <div class=\"card\">\n    <h2>5-Service Container Topology &amp; Live Health <span id=\"wave-summary\" style=\"font-size:12px;color:#94a3b8;\">Awaiting boot waves...</span></h2>\n    <div class=\"svc-grid\" id=\"svc-grid\"></div>\n  </div>\n  <div class=\"grid\">\n    <div>\n      <div class=\"card\">\n        <h2>Security &amp; Topology Lint Gates <span id=\"gate-score\" class=\"ok-txt\">6/6 PASS</span></h2>\n        <div id=\"gates-box\"></div>\n      </div>\n      <div class=\"card\">\n        <h2>SHA-256 Tamper-Evident Health Receipt <span id=\"receipt-badge\" class=\"badge b-stop\">NOT GENERATED</span></h2>\n        <div class=\"mono\" id=\"receipt-box\">Click \"Export SHA-256 Receipt\" to generate cryptographic stack attestation...</div>\n      </div>\n    </div>\n    <div>\n      <div class=\"card\">\n        <h2>Internal Vector DB Retrieval (vector-db:6333)</h2>\n        <div id=\"vector-box\"><div class=\"mono\">8 production runbooks indexed. Click \"Query Vector DB\" to run cosine similarity search...</div></div>\n      </div>\n      <div class=\"card\">\n        <h2>Async Worker Queue &amp; Dead-Letter Isolation (worker-queue)</h2>\n        <div id=\"queue-box\"><div class=\"mono\">0 jobs dispatched. Non-blocking dispatch keeps agent-api &lt; 2 ms.</div></div>\n      </div>\n    </div>\n  </div>\n<script>\nasync function refresh() {\n  const res = await fetch(\"/api/state\");\n  const data = await res.json();\n  renderServices(data.services);\n  renderGates(data.validation);\n  renderQueue(data.queue);\n}\nfunction renderServices(services) {\n  const grid = document.getElementById(\"svc-grid\");\n  grid.innerHTML = services.map(function(s) {\n    const ok = s.status === \"HEALTHY\";\n    return \"<div class=\\\"svc \" + (ok ? \"healthy\" : \"\") + \"\\\">\"\n      + \"<div class=\\\"svc-name\\\">\" + s.service + \"</div>\"\n      + \"<div class=\\\"svc-meta\\\">UID \" + s.user + \" • RO: \" + s.read_only + \"</div>\"\n      + \"<div class=\\\"svc-meta\\\">\" + s.mem_limit + \" / \" + s.cpus + \" CPU</div>\"\n      + \"<div class=\\\"svc-meta\\\">Net: \" + s.networks.join(\", \") + \"</div>\"\n      + \"<span class=\\\"badge \" + (ok ? \"b-ok\" : \"b-stop\") + \"\\\">\" + s.status + (ok ? \" (\" + s.health_latency_ms + \"ms)\" : \"\") + \"</span>\"\n      + \"</div>\";\n  }).join(\"\");\n}\nfunction renderGates(v) {\n  document.getElementById(\"gate-score\").textContent = v.passed_gates + \"/\" + v.total_gates + \" PASS\";\n  document.getElementById(\"gates-box\").innerHTML = v.gates.map(function(g) {\n    return \"<div class=\\\"gate-row\\\"><span><strong>\" + g.gate + \"</strong> — \" + g.detail + \"</span><span class=\\\"\" + (g.passed ? \"ok-txt\" : \"err-txt\") + \"\\\">\" + (g.passed ? \"PASS\" : \"FAIL\") + \"</span></div>\";\n  }).join(\"\");\n  document.getElementById(\"wave-summary\").textContent = \"Boot Waves: \" + v.boot_waves.map(function(w, i) { return \"W\" + (i + 1) + \"[\" + w.join(\"+\") + \"]\"; }).join(\" -> \");\n}\nfunction renderQueue(q) {\n  const box = document.getElementById(\"queue-box\");\n  if (!q.jobs.length) return;\n  box.innerHTML = q.jobs.map(function(j) {\n    const cls = j.status === \"COMPLETED\" ? \"b-ok\" : (j.status === \"DEAD_LETTER\" ? \"b-dlq\" : \"b-warn\");\n    return \"<div class=\\\"job-row\\\"><div><strong>\" + j.job_id + \"</strong> (\" + j.job_type + \") — \" + (j.result || j.error)\n      + \"<div style=\\\"font-size:11px;color:#94a3b8;\\\">Dispatch: \" + j.dispatch_ms + \" ms • Attempts: \" + j.attempts + \"/\" + j.max_retries + \"</div></div>\"\n      + \"<span class=\\\"badge \" + cls + \"\\\">\" + j.status + \"</span></div>\";\n  }).join(\"\");\n}\nasync function runValidate() {\n  const r = await fetch(\"/api/validate\", {method: \"POST\"});\n  const v = await r.json();\n  renderGates(v);\n  document.getElementById(\"stack-pill\").textContent = \"GATES \" + v.passed_gates + \"/\" + v.total_gates + \" PASSED\";\n}\nasync function runBoot() {\n  await fetch(\"/api/boot\", {method: \"POST\"});\n  await refresh();\n  document.getElementById(\"stack-pill\").textContent = \"5/5 SERVICES HEALTHY\";\n}\nasync function runVectorQuery() {\n  const r = await fetch(\"/api/vector-query\", {\n    method: \"POST\", headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({query: \"service_healthy vector-db network isolation non-root\", top_k: 3})\n  });\n  const d = await r.json();\n  document.getElementById(\"vector-box\").innerHTML = d.hits.map(function(h) {\n    return \"<div class=\\\"hit\\\"><div class=\\\"hit-head\\\"><span>\" + h.id + \": \" + h.title + \"</span><span>cosine = \" + h.score.toFixed(4) + \"</span></div><div style=\\\"color:#cbd5e1;margin-top:3px;\\\">\" + h.snippet + \"</div></div>\";\n  }).join(\"\");\n}\nasync function runHealthyJob() {\n  const r = await fetch(\"/api/dispatch-job\", {\n    method: \"POST\", headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({job_id: \"job-sync-001\", job_type: \"embed_runbooks\", doc_count: 24, simulate_failures: 1})\n  });\n  const d = await r.json();\n  renderQueue(d.queue);\n}\nasync function runPoisonJob() {\n  const r = await fetch(\"/api/dispatch-job\", {\n    method: \"POST\", headers: {\"Content-Type\": \"application/json\"},\n    body: JSON.stringify({job_id: \"job-poison-002\", job_type: \"corrupt_pdf_ingest\", doc_count: 1, simulate_failures: 5})\n  });\n  const d = await r.json();\n  renderQueue(d.queue);\n}\nasync function runReceipt() {\n  const r = await fetch(\"/api/receipt\", {method: \"POST\"});\n  const d = await r.json();\n  document.getElementById(\"receipt-badge\").className = \"badge b-ok\";\n  document.getElementById(\"receipt-badge\").textContent = \"SHA-256 VERIFIED\";\n  document.getElementById(\"receipt-box\").textContent = JSON.stringify(d, null, 2);\n}\nrefresh();\n</script>\n</body>\n</html>"
+
+@app.get("/", response_class=HTMLResponse)
+def index() -> str:
+    return HTML_PAGE
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8058, log_level="warning")

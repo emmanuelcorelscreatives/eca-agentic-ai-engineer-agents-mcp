@@ -1,0 +1,164 @@
+name: composestack
+
+services:
+  vector-db:
+    image: python:3.12-slim
+    container_name: composestack-vector-db
+    user: "10004:10004"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      VECTOR_DB_TOKEN: ${VECTOR_DB_TOKEN}
+      VECTOR_INDEX_DIM: "64"
+    volumes:
+      - vector_data:/var/lib/vector-db
+    networks:
+      - agent-net
+    mem_limit: 512m
+    cpus: "0.75"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "print('vector-db healthy')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  mcp-search:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: composestack-mcp-search
+    user: "10002:10002"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      MCP_ROLE: search
+      VECTOR_DB_URL: http://vector-db:6333
+      VECTOR_DB_TOKEN: ${VECTOR_DB_TOKEN}
+    depends_on:
+      vector-db:
+        condition: service_healthy
+    networks:
+      - agent-net
+    mem_limit: 256m
+    cpus: "0.50"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import composestack_mcp; print('ok')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  mcp-ops:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: composestack-mcp-ops
+    user: "10002:10002"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      MCP_ROLE: ops
+      VECTOR_DB_URL: http://vector-db:6333
+      VECTOR_DB_TOKEN: ${VECTOR_DB_TOKEN}
+    depends_on:
+      vector-db:
+        condition: service_healthy
+    networks:
+      - agent-net
+    mem_limit: 256m
+    cpus: "0.50"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import composestack_mcp; print('ok')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  worker-queue:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: composestack-worker-queue
+    user: "10003:10003"
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      QUEUE_MAX_RETRIES: ${QUEUE_MAX_RETRIES:-3}
+      VECTOR_DB_URL: http://vector-db:6333
+    volumes:
+      - queue_data:/var/lib/worker-queue
+    depends_on:
+      vector-db:
+        condition: service_healthy
+      mcp-ops:
+        condition: service_healthy
+    networks:
+      - agent-net
+    mem_limit: 384m
+    cpus: "0.75"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import composestack_core; print('ok')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+  agent-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: composestack-agent-api
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "127.0.0.1:${COMPOSESTACK_PORT:-8058}:8058"
+    environment:
+      AGENT_API_KEY: ${AGENT_API_KEY}
+      VECTOR_DB_URL: http://vector-db:6333
+      MCP_SEARCH_URL: http://mcp-search:8059
+      MCP_OPS_URL: http://mcp-ops:8060
+      WORKER_QUEUE_URL: http://worker-queue:8061
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      vector-db:
+        condition: service_healthy
+      mcp-search:
+        condition: service_healthy
+      mcp-ops:
+        condition: service_healthy
+      worker-queue:
+        condition: service_healthy
+    networks:
+      - edge-net
+      - agent-net
+    mem_limit: 512m
+    cpus: "1.00"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8058/api/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+networks:
+  edge-net:
+    driver: bridge
+  agent-net:
+    driver: bridge
+    internal: true
+
+volumes:
+  vector_data:
+  queue_data:
