@@ -1,0 +1,16 @@
+[project]
+name = "supportshield-lesson-49"
+version = "1.0.0"
+description = "SupportShield — Omnichannel Customer Support & Refund/RMA Policy MCP Agent (Lesson 49)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp",
+    "fastapi",
+    "uvicorn",
+    "pytest",
+    "httpx",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
