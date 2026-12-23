@@ -146,7 +146,8 @@ Never commit your real `.env` file or paste real keys into source code. Local Ol
 - ✅ **L44:** [Financial & Market Research Analyst Agent: Multi-Source Synthesis with Verifiable Citations (MarketBrief)](./stage-11-data-analytics-bi-finance-agents/lesson-44-financial-market-research-analyst-agent/)
 - 🏆 **Stage 11 Mini-Challenge & 1-Page Cheat Sheet:** [stage-11-mini-challenge](./stage-11-data-analytics-bi-finance-agents/stage-11-mini-challenge/) · [stage-11-cheatsheet.pdf](./stage-11-data-analytics-bi-finance-agents/stage-11-cheatsheet.pdf)
 
-### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — 🔜 Rolling out
+### Stage 12: Industry Track 4 — Legal, Compliance, Healthcare & Enterprise IT Agents (Lessons 45–48) — 🚧 In Progress
+- ✅ **L45 — ClauseGuard: Contract & Policy Compliance Review MCP Agent:** [lesson-45-contract-compliance-agent](./stage-12-legal-healthcare-it/lesson-45-contract-compliance-agent/)
 - **L45:** Contract & Policy Compliance Review Agent: Clause Extraction, Risk Scoring & Redline Notes
 - **L46:** Privacy-First Healthcare Intake & Clinical Note Summarization Agent (Strict PII Redaction)
 - **L47:** Enterprise IT Helpdesk & Ticketing Agent: KB Grounding, Diagnostics & Escalation Routing

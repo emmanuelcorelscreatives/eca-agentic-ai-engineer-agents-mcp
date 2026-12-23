@@ -1,0 +1,93 @@
+{
+  "playbook_version": "2026.4",
+  "organization": "Emmanuel Corels Academy Enterprise Legal",
+  "gate_thresholds": {
+    "block_if_critical_count_gte": 1,
+    "block_if_risk_score_gte": 60,
+    "approved_target_risk_score_max": 25
+  },
+  "rules": [
+    {
+      "policy_id": "POL-LIAB-01",
+      "topic": "Limitation of Liability",
+      "severity": "CRITICAL",
+      "risk_weight": 28,
+      "posture": "MUST_FIX",
+      "requirement": "Mutual liability cap must not exceed 12 months of fees paid; unlimited customer liability or indemnification is strictly prohibited.",
+      "forbidden_patterns": [
+        "unlimited liability",
+        "unlimited indemnification",
+        "capped at one (1) month"
+      ],
+      "approved_fallback": "Each party's aggregate cumulative liability under this Agreement shall be mutually capped at the total fees paid or payable during the twelve (12) months preceding the claim, excluding willful misconduct or fraud."
+    },
+    {
+      "policy_id": "POL-BREACH-02",
+      "topic": "Data Breach Notification",
+      "severity": "CRITICAL",
+      "risk_weight": 24,
+      "posture": "MUST_FIX",
+      "requirement": "Vendor must notify Customer of any confirmed or reasonably suspected security incident within 72 hours.",
+      "forbidden_patterns": [
+        "thirty (30) days",
+        "30 days",
+        "30 calendar days"
+      ],
+      "approved_fallback": "Vendor shall notify Customer in writing without undue delay and in no event later than seventy-two (72) hours after becoming aware of any confirmed or reasonably suspected Personal Data Breach, including root cause and containment steps."
+    },
+    {
+      "policy_id": "POL-RENEW-03",
+      "topic": "Term & Auto-Renewal",
+      "severity": "HIGH",
+      "risk_weight": 14,
+      "posture": "MUST_FIX",
+      "requirement": "No silent multi-year auto-renewal lock-ins; renewal notice window must be 30 days or less with explicit written opt-in.",
+      "forbidden_patterns": [
+        "ninety (90) days",
+        "90 days",
+        "thirty-six (36) months",
+        "36 months"
+      ],
+      "approved_fallback": "Following the Initial Term, this Agreement shall renew for successive twelve (12) month periods only upon Customer's explicit written opt-in, or may be terminated with thirty (30) days written notice prior to renewal."
+    },
+    {
+      "policy_id": "POL-IP-04",
+      "topic": "Intellectual Property & AI Training Rights",
+      "severity": "CRITICAL",
+      "risk_weight": 20,
+      "posture": "MUST_FIX",
+      "requirement": "Customer retains 100% ownership of Customer Data and Deliverables; Vendor may never train commercial AI models on Customer Data.",
+      "forbidden_patterns": [
+        "perpetual, irrevocable license",
+        "train commercial ai models",
+        "unrestricted ownership"
+      ],
+      "approved_fallback": "Customer retains exclusive ownership of all Customer Data and Deliverables. Vendor is granted a limited license solely to provide the Services during the Term and shall never use Customer Data to train or fine-tune commercial AI models."
+    },
+    {
+      "policy_id": "POL-RES-05",
+      "topic": "Data Residency & Subprocessors",
+      "severity": "MEDIUM",
+      "risk_weight": 6,
+      "posture": "FALLBACK",
+      "requirement": "Production Customer Data must remain in approved US/EU regions with 30 days prior written notice before adding subprocessors.",
+      "forbidden_patterns": [
+        "any global region",
+        "without prior notice"
+      ],
+      "approved_fallback": "Vendor shall host and process Customer Data strictly within approved US and EU data centers and shall provide thirty (30) days prior written notice before engaging any new subprocessor."
+    },
+    {
+      "policy_id": "POL-LAW-06",
+      "topic": "Governing Law & Venue",
+      "severity": "LOW",
+      "risk_weight": 4,
+      "posture": "FALLBACK",
+      "requirement": "Governing law should be the State of Delaware or the State of New York.",
+      "forbidden_patterns": [
+        "offshore arbitration only"
+      ],
+      "approved_fallback": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to conflict-of-law principles."
+    }
+  ]
+}
