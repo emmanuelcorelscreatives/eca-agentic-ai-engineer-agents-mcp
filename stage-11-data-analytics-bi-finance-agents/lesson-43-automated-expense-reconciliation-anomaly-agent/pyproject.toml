@@ -1,0 +1,16 @@
+[project]
+name = "reconguard-mcp"
+version = "1.0.0"
+description = "ReconGuard: Automated Expense Reconciliation & Anomaly-Detection MCP Agent with Tamper-Evident Audit Trail"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.2.0,<2",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "httpx>=0.27.0",
+    "pytest>=8.3.0",
+    "pydantic>=2.9.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

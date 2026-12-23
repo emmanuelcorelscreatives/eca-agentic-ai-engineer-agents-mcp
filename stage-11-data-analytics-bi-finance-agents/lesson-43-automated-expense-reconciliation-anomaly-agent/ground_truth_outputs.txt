@@ -1,0 +1,67 @@
+=== CMD 1: uv run python generate_expense_batch.py ===
+Generated 10 corporate card transactions -> card_transactions.csv
+Generated 9 submitted employee receipts   -> submitted_receipts.json
+
+=== CMD 2: uv run python naive_reconciler.py ===
+=== NAIVE FLOAT EXPENSE AUTO-APPROVER (NO RECONCILIATION / NO AUDIT) ===
+  [AUTO-APPROVED] TXN-1001 | EMP-014 | Delta Air Lines           | $  340.00 | 2026-12-07
+  [AUTO-APPROVED] TXN-1002 | EMP-022 | AWS Cloud Services        | $  185.50 | 2026-12-08
+  [AUTO-APPROVED] TXN-1003 | EMP-014 | Marriott Downtown         | $  290.00 | 2026-12-08
+  [AUTO-APPROVED] TXN-1004 | EMP-031 | Figma Enterprise          | $  120.00 | 2026-12-09
+  [AUTO-APPROVED] TXN-1005 | EMP-022 | Blue Bottle Client Coffee | $   64.50 | 2026-12-10
+  [AUTO-APPROVED] TXN-1006 | EMP-014 | Marriott Downtown         | $  290.00 | 2026-12-08
+  [AUTO-APPROVED] TXN-1007 | EMP-045 | Apex Steakhouse           | $  485.00 | 2026-12-10
+  [AUTO-APPROVED] TXN-1008 | EMP-045 | Apex Steakhouse           | $  480.00 | 2026-12-10
+  [AUTO-APPROVED] TXN-1009 | EMP-045 | ChronoLux Boutique        | $ 1890.00 | 2026-12-12
+  [AUTO-APPROVED] TXN-1010 | EMP-031 | Summit Catering Co        | $ 2450.00 | 2026-12-11
+------------------------------------------------------------------------------
+Approved Count   : 10/10 transactions blindly paid
+Approved Total   : $6,595.00 (binary float)
+True Clean Spend : $1,000.00 (5 legitimate matched items)
+LEAKAGE DETECTED : +$5,595.00 paid in duplicates, split bills, luxury & outliers!
+
+=== CMD 3: uv run python reconguard_agent.py --reset ===
+=== RECONGUARD 4-TOOL FASTMCP EXPENSE RECONCILIATION PIPELINE ===
+[Tool 1] ingest_and_match_expenses  : 10 txns | 9 matched | 1 unmatched | Batch=$6595.00
+[Tool 2] detect_expense_anomalies   : 5 clean | 5 flagged | IQR Fence=$934.25
+[Tool 3] route_reconciliation       : 5 AUTO_APPROVED ($1000.00) | 5 QUARANTINED ($5595.00)
+----------------------------------------------------------------------------------
+  [AUTO_APPROVED] TXN-1001 | Delta Air Lines           | $  340.00 | CLEAN_MATCH
+  [AUTO_APPROVED] TXN-1002 | AWS Cloud Services        | $  185.50 | CLEAN_MATCH
+  [AUTO_APPROVED] TXN-1003 | Marriott Downtown         | $  290.00 | CLEAN_MATCH
+  [AUTO_APPROVED] TXN-1004 | Figma Enterprise          | $  120.00 | CLEAN_MATCH
+  [AUTO_APPROVED] TXN-1005 | Blue Bottle Client Coffee | $   64.50 | CLEAN_MATCH
+  [QUARANTINED  ] TXN-1006 | Marriott Downtown         | $  290.00 | DUPLICATE_REIMBURSEMENT(of=TXN-1003)
+  [QUARANTINED  ] TXN-1007 | Apex Steakhouse           | $  485.00 | SPLIT_STRUCTURING(<500_THRESHOLD)
+  [QUARANTINED  ] TXN-1008 | Apex Steakhouse           | $  480.00 | SPLIT_STRUCTURING(<500_THRESHOLD)
+  [QUARANTINED  ] TXN-1009 | ChronoLux Boutique        | $ 1890.00 | MISSING_RECEIPT, WEEKEND_POLICY_VIOLATION, BANNED_CATEGORY(retail), EXCEEDS_POLICY_CEILING($500.00), STATISTICAL_OUTLIER(z=1.58,iqr_fence=$934.25)
+  [QUARANTINED  ] TXN-1010 | Summit Catering Co        | $ 2450.00 | EXCEEDS_POLICY_CEILING($500.00), STATISTICAL_OUTLIER(z=2.31,iqr_fence=$934.25)
+----------------------------------------------------------------------------------
+[Tool 4] Audit Report               : Approved=$1000.00 | Quarantined=$5595.00 | Total=$6595.00
+[Hash Chain] 10 entries | VALID=True | Tip=0e0a1752fe6c3e74...
+
+=== CMD 4: uv run pytest -v ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/agentic-ai-course/lesson-43/lab/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/agentic-ai-course/lesson-43/lab
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_reconguard.py::test_01_ingest_exact_decimal_matching PASSED   [ 12%]
+tests/test_reconguard.py::test_02_detect_duplicate_reimbursement PASSED  [ 25%]
+tests/test_reconguard.py::test_03_detect_split_transaction_structuring PASSED [ 37%]
+tests/test_reconguard.py::test_04_detect_unreceipted_weekend_luxury_policy_violation PASSED [ 50%]
+tests/test_reconguard.py::test_05_detect_statistical_outlier PASSED      [ 62%]
+tests/test_reconguard.py::test_06_route_decisions_and_verify_hash_chain PASSED [ 75%]
+tests/test_reconguard.py::test_07_tamper_detection_breaks_sha256_hash_chain PASSED [ 87%]
+tests/test_reconguard.py::test_08_fastapi_workbench_endpoints PASSED     [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /workspace/agentic-ai-course/lesson-43/lab/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 8 passed, 1 warning in 0.60s =========================

@@ -1,0 +1,83 @@
+[
+  {
+    "receipt_id": "RCP-2001",
+    "txn_id": "TXN-1001",
+    "employee_id": "EMP-014",
+    "vendor": "Delta Air Lines",
+    "receipt_date": "2026-12-07",
+    "amount": "340.00",
+    "image_ref": "delta_boarding_2001.pdf"
+  },
+  {
+    "receipt_id": "RCP-2002",
+    "txn_id": "TXN-1002",
+    "employee_id": "EMP-022",
+    "vendor": "AWS Cloud Services",
+    "receipt_date": "2026-12-08",
+    "amount": "185.50",
+    "image_ref": "aws_inv_2002.pdf"
+  },
+  {
+    "receipt_id": "RCP-2003",
+    "txn_id": "TXN-1003",
+    "employee_id": "EMP-014",
+    "vendor": "Marriott Downtown",
+    "receipt_date": "2026-12-08",
+    "amount": "290.00",
+    "image_ref": "marriott_folio_8841.pdf"
+  },
+  {
+    "receipt_id": "RCP-2004",
+    "txn_id": "TXN-1004",
+    "employee_id": "EMP-031",
+    "vendor": "Figma Enterprise",
+    "receipt_date": "2026-12-09",
+    "amount": "120.00",
+    "image_ref": "figma_seat_2004.pdf"
+  },
+  {
+    "receipt_id": "RCP-2005",
+    "txn_id": "TXN-1005",
+    "employee_id": "EMP-022",
+    "vendor": "Blue Bottle Client Coffee",
+    "receipt_date": "2026-12-10",
+    "amount": "64.50",
+    "image_ref": "bluebottle_2005.jpg"
+  },
+  {
+    "receipt_id": "RCP-2006",
+    "txn_id": "TXN-1006",
+    "employee_id": "EMP-014",
+    "vendor": "Marriott Downtown",
+    "receipt_date": "2026-12-08",
+    "amount": "290.00",
+    "image_ref": "marriott_folio_8841.pdf"
+  },
+  {
+    "receipt_id": "RCP-2007",
+    "txn_id": "TXN-1007",
+    "employee_id": "EMP-045",
+    "vendor": "Apex Steakhouse",
+    "receipt_date": "2026-12-10",
+    "amount": "485.00",
+    "image_ref": "apex_check_a.jpg"
+  },
+  {
+    "receipt_id": "RCP-2008",
+    "txn_id": "TXN-1008",
+    "employee_id": "EMP-045",
+    "vendor": "Apex Steakhouse",
+    "receipt_date": "2026-12-10",
+    "amount": "480.00",
+    "image_ref": "apex_check_b.jpg"
+  },
+  {
+    "receipt_id": "RCP-2010",
+    "txn_id": "TXN-1010",
+    "employee_id": "EMP-031",
+    "vendor": "Summit Catering Co",
+    "receipt_date": "2026-12-11",
+    "amount": "2450.00",
+    "image_ref": "summit_catering_2010.pdf"
+  }
+]

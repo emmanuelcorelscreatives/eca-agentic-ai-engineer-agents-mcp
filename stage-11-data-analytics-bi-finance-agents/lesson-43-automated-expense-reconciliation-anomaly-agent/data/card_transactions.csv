@@ -1,0 +1,11 @@
+txn_id,employee_id,employee_name,vendor,txn_date,txn_time,category,amount,currency
+TXN-1001,EMP-014,Maya Lin,Delta Air Lines,2026-12-07,09:15,travel,340.00,USD
+TXN-1002,EMP-022,David Okafor,AWS Cloud Services,2026-12-08,11:02,software,185.50,USD
+TXN-1003,EMP-014,Maya Lin,Marriott Downtown,2026-12-08,16:40,lodging,290.00,USD
+TXN-1004,EMP-031,Priya Nair,Figma Enterprise,2026-12-09,10:25,software,120.00,USD
+TXN-1005,EMP-022,David Okafor,Blue Bottle Client Coffee,2026-12-10,14:12,meals,64.50,USD
+TXN-1006,EMP-014,Maya Lin,Marriott Downtown,2026-12-08,16:42,lodging,290.00,USD
+TXN-1007,EMP-045,Liam Brooks,Apex Steakhouse,2026-12-10,19:05,meals,485.00,USD
+TXN-1008,EMP-045,Liam Brooks,Apex Steakhouse,2026-12-10,19:14,meals,480.00,USD
+TXN-1009,EMP-045,Liam Brooks,ChronoLux Boutique,2026-12-12,15:30,retail,1890.00,USD
+TXN-1010,EMP-031,Priya Nair,Summit Catering Co,2026-12-11,12:20,meals,2450.00,USD
